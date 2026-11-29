@@ -373,6 +373,10 @@ Gallant 和 Tauchen 将此解读为关于如何选择辅助模型的指示：让
 
 {cite:t}`GourierouxMonfortRenault1993` 称 $\theta^0(\rho)$ 为**约束函数**。
 
+{doc}`turbulence_inference` 为一个经过校准的搜索模型计算了约束函数，其中以收入的高斯随机效应模型作为辅助模型。
+
+{doc}`ramsey_projection` 为一个随机增长模型计算了约束函数，其中以增长率的加性泛函模型作为辅助模型，并针对数据检验了结构模型。
+
 他们的估计量是
 
 $$
