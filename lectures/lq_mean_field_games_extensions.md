@@ -9,7 +9,7 @@ kernelspec:
   language: python
   name: python3
 translation:
-  title: 线性二次均值场博弈：扩展
+  title: 线性二次平均场博弈：扩展
   headings:
     Overview: 概述
     What we need from the previous lecture: 我们需要用到上一讲的内容
@@ -33,7 +33,7 @@ translation:
 </div>
 ```
 
-# 线性二次均值场博弈：扩展
+# 线性二次平均场博弈：扩展
 
 ```{contents} Contents
 :depth: 2
@@ -503,7 +503,7 @@ def pricing_with_costs(χ, a_22, ρ=0.04, q=1.0, γ=1.0):
 ---
 mystnb:
   figure:
-    caption: Common and idiosyncratic cost pass-through
+    caption: 共同成本与特异性成本的传导
     name: fig-mfgx-pass-through
 ---
 t_f = np.linspace(0, 6, 200)
@@ -689,7 +689,7 @@ def moment_dynamics(H_tilde, ρ):
 ---
 mystnb:
   figure:
-    caption: Idiosyncratic risk and mean persistence
+    caption: 特异性风险与均值的持续性
     name: fig-mfgx-moments
 ---
 t_m = np.linspace(0, 6, 200)
