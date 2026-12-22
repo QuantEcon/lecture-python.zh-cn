@@ -261,7 +261,7 @@ print(f"rational expectations belief β* = {β_star:.3f}")
 ---
 mystnb:
   figure:
-    caption: "Beliefs drift toward the rational expectations value, slowly"
+    caption: "信念缓慢地向理性预期值漂移"
     name: fig-pbr-belief
 ---
 rng = np.random.default_rng(0)
@@ -332,7 +332,7 @@ def ssr(β0, p):
 ---
 mystnb:
   figure:
-    caption: "Information about the belief parameter stops accumulating"
+    caption: "关于信念参数的信息停止积累"
     name: fig-pbr-excess
 ---
 grid = np.linspace(2, 40, 80)

@@ -311,7 +311,7 @@ X^*_k = X^*_{k-1} + \lambda\bigl(h(X^*_{k-1}) - X^*_{k-1}\bigr),
 ---
 mystnb:
   figure:
-    caption: "Relaxation algorithm paths: the cobweb and three smaller relaxation parameters"
+    caption: "松弛算法的路径：蛛网与三个较小的松弛参数"
     name: fig-br-relaxation
 ---
 def relax(λ, X0=1.0, n_iter=12):
@@ -423,7 +423,7 @@ $$
 ---
 mystnb:
   figure:
-    caption: "Forecast MSE of exponential smoothing"
+    caption: "指数平滑的预测均方误差"
     name: fig-br-smoothing-mse
 ---
 def smoothing_mse(x, λ, k=1):
@@ -569,7 +569,7 @@ $$
 ---
 mystnb:
   figure:
-    caption: "Belief errors in Bray's market under fixed and declining gains"
+    caption: "布雷市场中固定增益与递减增益下的信念误差"
     name: fig-br-bray
 ---
 def learn(gain, u, X0=1.0):
@@ -802,7 +802,7 @@ for c in (0.0, 0.5, 3.0, 25.0):
 ---
 mystnb:
   figure:
-    caption: "Price levels and real balances under bubbles"
+    caption: "存在泡沫时的价格水平与实际余额"
     name: fig-br-bubbles
 ---
 fig, axes = plt.subplots(1, 2, figsize=(11, 4))

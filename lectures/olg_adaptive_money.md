@@ -416,7 +416,7 @@ def simulate(G, P, T=50_000, s0=None, seed=0, tau0=20, band=0.4, gain=None):
 ---
 mystnb:
   figure:
-    caption: "Saving rates converge in both economies"
+    caption: "两个经济体中的储蓄率都收敛"
     name: fig-olg-saving
 ---
 start = [[8.0, 2.0],
@@ -546,7 +546,7 @@ $G = 0$ 这一情形将该模型与 {doc}`bounded_rationality` 中的泡沫联�
 ---
 mystnb:
   figure:
-    caption: "Rational expectations inflation dynamics"
+    caption: "理性预期下的通货膨胀动态"
     name: fig-olg-re-dynamics
 ---
 π_grid = np.linspace(1.35, 4.2, 400)
@@ -702,7 +702,7 @@ pd.DataFrame(rows, columns=["initial belief $\\pi_0$", "survived", "belief $\\be
 ---
 mystnb:
   figure:
-    caption: "Least squares and rational expectations inflation paths"
+    caption: "最小二乘学习与理性预期的通货膨胀路径"
     name: fig-olg-ls-vs-re
 ---
 fig, ax = plt.subplots(figsize=(8, 4.5))
@@ -1089,7 +1089,7 @@ $$
 ---
 mystnb:
   figure:
-    caption: "Constant-gain learning and recurrent escapes toward zero inflation"
+    caption: "恒定增益学习与反复逃逸至零通胀附近"
     name: fig-olg-escapes
 ---
 def constant_gain(T=40_000, gain=0.02, seed=1):

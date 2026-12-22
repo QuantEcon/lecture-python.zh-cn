@@ -309,7 +309,7 @@ def newton_learning(p, s0, lam0, T=400, gain=0.3, κ=0.5, w2_path=None):
 ---
 mystnb:
   figure:
-    caption: "Newton-Raphson learning from two initial conditions"
+    caption: "从两个初始条件出发的牛顿-拉夫森学习"
     name: fig-xr-learning
 ---
 e1, s1, l1 = newton_learning(kw, [3.5, 2.0], [0.35, 0.40])
@@ -394,7 +394,7 @@ print(f"final λ (even, odd): {l0_h[-1]},  final s (even, odd): {s0_h[-1]}")
 ---
 mystnb:
   figure:
-    caption: "Limiting exchange rate against the mean initial portfolio share"
+    caption: "极限汇率与初始组合份额均值的关系"
     name: fig-xr-limits
 ---
 def e_of_λ(p, lam):
@@ -680,7 +680,7 @@ def genetic_economy(p, T=3000, seed=0, election=True):
 ---
 mystnb:
   figure:
-    caption: "Exchange rate in the genetic-algorithm economy"
+    caption: "遗传算法经济中的汇率"
     name: fig-xr-genetic
 ---
 burn = 500
@@ -731,7 +731,7 @@ print(f"standard deviation of log e, t = 3000-3999: {np.log(e_ga[3000:]).std():.
 ---
 mystnb:
   figure:
-    caption: "Saving and portfolio shares inside the genetic population"
+    caption: "遗传群体内部的储蓄与组合份额"
     name: fig-xr-ga-population
 ---
 window = np.arange(2000, 2300)
@@ -795,7 +795,7 @@ print(f"5th and 95th percentiles of the population's mean λ: "
 ---
 mystnb:
   figure:
-    caption: "Spectrum and autocorrelation of the exchange rate"
+    caption: "汇率的谱与自相关"
     name: fig-xr-spectrum
 ---
 def averaged_spectrum(x, n_seg=16):

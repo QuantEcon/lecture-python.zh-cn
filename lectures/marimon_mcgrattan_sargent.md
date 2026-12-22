@@ -1077,7 +1077,7 @@ print(f"max |simulated - paper's table|           = "
 ---
 mystnb:
   figure:
-    caption: "Holdings in Economy A1.1"
+    caption: "经济体 A1.1 中的持有量"
     name: fig-mms-a11-holdings
 ---
 plot_holdings(sim_a11)
@@ -1095,7 +1095,7 @@ plot_holdings(sim_a11)
 ---
 mystnb:
   figure:
-    caption: "Exchange pattern discovered in Economy A1.1"
+    caption: "经济体 A1.1 中发现的交换模式"
     name: fig-mms-a11-flows
 ---
 plot_flows(sim_a11)
@@ -1391,7 +1391,7 @@ print(f"A2's u_1 = 500 supports speculation only if β > "
 ---
 mystnb:
   figure:
-    caption: "Speculation thresholds for $u_1$ against the discount factor"
+    caption: "$u_1$ 的投机阈值与贴现因子的关系"
     name: fig-mms-thresholds
 ---
 βs = np.logspace(-2.5, 0, 200)
@@ -1483,7 +1483,7 @@ print(f"max |paper's table - fundamental equilibrium| = "
 ---
 mystnb:
   figure:
-    caption: "Holdings in Economy B.1"
+    caption: "经济体 B.1 中的持有量"
     name: fig-mms-b1-holdings
 ---
 plot_holdings(sim_b1)
@@ -1645,7 +1645,7 @@ print(f"max |paper's table - fundamental equilibrium| = "
 ---
 mystnb:
   figure:
-    caption: "Holdings in Economy A1.2"
+    caption: "经济体 A1.2 中的持有量"
     name: fig-mms-a12-holdings
 ---
 plot_holdings(sim_a12)
@@ -1763,7 +1763,7 @@ print(f"max |simulated - paper's table|           = {distance(h, paper_c):.3f}")
 ---
 mystnb:
   figure:
-    caption: "Holdings in Economy C"
+    caption: "经济体 C 中的持有量"
     name: fig-mms-c-holdings
 ---
 plot_holdings(sim_c)
@@ -1775,7 +1775,7 @@ plot_holdings(sim_c)
 ---
 mystnb:
   figure:
-    caption: "Exchange pattern discovered in Economy C"
+    caption: "经济体 C 中发现的交换模式"
     name: fig-mms-c-flows
 ---
 plot_flows(sim_c)
@@ -1859,7 +1859,7 @@ holdings(sim_d)
 ---
 mystnb:
   figure:
-    caption: "Holdings in Economy D"
+    caption: "经济体 D 中的持有量"
     name: fig-mms-d-holdings
 ---
 plot_holdings(sim_d)

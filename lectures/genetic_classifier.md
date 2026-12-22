@@ -181,7 +181,7 @@ print(f"logistic regression: cosine {abs(unit(w_logit[1:]) @ lda_direction):.4f}
 ---
 mystnb:
   figure:
-    caption: "Perceptron boundary separating the two groups"
+    caption: "将两组分开的感知机边界"
     name: fig-gc-perceptron
 ---
 fig, ax = plt.subplots(figsize=(6.5, 5))
@@ -293,7 +293,7 @@ print(f"energy of each stored letter: {[round(energy(w_hop, σ[i]), 1) for i in 
 ---
 mystnb:
   figure:
-    caption: "Hopfield recall of letters from corrupted inputs"
+    caption: "霍普菲尔德网络从受损输入中回忆字母"
     name: fig-gc-hopfield
 ---
 rng = np.random.default_rng(3)
@@ -556,7 +556,7 @@ print(f"generation {len(best_hist)-1}: best {best_hist[-1]:.3f}, mean {mean_hist
 ---
 mystnb:
   figure:
-    caption: "Population fitness across generations"
+    caption: "群体适应度的逐代变化"
     name: fig-gc-fitness
 ---
 fig, ax = plt.subplots(figsize=(7.5, 4))
@@ -768,7 +768,7 @@ $$
 ---
 mystnb:
   figure:
-    caption: "The classifier bandit converges to probability matching"
+    caption: "分类器老虎机收敛到概率匹配"
     name: fig-gc-bandit
 ---
 def two_armed_bandit(μ, noise_sd=0.5, T=20_000, seed=0):
