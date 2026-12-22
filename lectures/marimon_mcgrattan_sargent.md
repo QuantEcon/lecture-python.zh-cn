@@ -16,7 +16,10 @@ translation:
     The Kiyotaki-Wright environment: Kiyotaki-Wright 环境
     The Kiyotaki-Wright environment::Two equilibria: 两个均衡
     The Kiyotaki-Wright environment::The economies: 经济体
-    Classifier systems for the Kiyotaki-Wright environment: '##岐泷-赖特环境下的分类器系统'
+    Classifier systems for the Kiyotaki-Wright environment: Kiyotaki-Wright 环境下的分类器系统
+    Classifier systems for the Kiyotaki-Wright environment::Encoding: 编码
+    Classifier systems for the Kiyotaki-Wright environment::The auction: 拍卖
+    Classifier systems for the Kiyotaki-Wright environment::The bucket brigade: 分支结算法
     Implementation: 实现
     'Economy A1.1: does a medium of exchange emerge?': 经济体 A1.1：交换媒介会出现吗？
     'Economy A2.1: when theory predicts speculation': 经济体 A2.1：当理论预测投机时
@@ -298,7 +301,7 @@ A2.2 和 B.2 出现在练习中。
 
 论文的表4将经济体 C 的储藏成本列为0.1、20和70，但报告模拟结果的表15中列出的是9、14和29，我们采用的是后者。
 
-##岐泷-赖特环境下的分类器系统
+## Kiyotaki-Wright 环境下的分类器系统
 
 {doc}`genetic_classifier` 在 {ref}`gc_classifier` 中给出了通用机制：字母表 $\{0, 1, \#\}$、匹配、特异性，以及带有强度的规则之间的拍卖。
 
