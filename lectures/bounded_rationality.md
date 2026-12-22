@@ -177,7 +177,7 @@ translation:
   - 最小二乘学习选择了理性预期动态所排斥的低通胀均衡，而实验室中的受试者也走向了同样的方向。
   - 一个学习菲利普斯曲线的政府作为本讲的结尾。
 * {doc}`learning_approximation`— 当状态是连续的、对每一种情形都做出单独反应已不可能时，主体必须放弃什么，这引出了近似均衡以及学习算法与均衡计算算法之间的相似性。
-* {doc}`exchange_rate_learning` — 本讲的双货币模型，配以适应性主体，其中学习仅通过使汇率依赖于历史来固定汇率，而一个遗传算法经济体反而产生了永不消失的波动。
+* {doc}`exchange_rate_learning` — 本讲的双货币模型，配以适应性主体，其中学习只有让汇率依赖于历史，才能把汇率确定下来，而一个遗传算法经济体反而产生了永不消失的波动。
 * {doc}`genetic_classifier` — 来自霍兰德和联结主义者的候选"大脑"目录：感知器、联想记忆、遗传算法、分类器系统。
 * {doc}`marimon_mcgrattan_sargent` — 分类器系统种群从零开始发现哪种商品将充当货币。
 * {doc}`prospects_bounded_rationality` — 1993年对该研究纲领已取得成就和尚未取得成就的总结，以及关于此后三十年的后记。
@@ -206,7 +206,7 @@ translation:
 | $s$ | — | 储蓄（{doc}`olg_adaptive_money` 至 {doc}`exchange_rate_learning`）；网络状态（{doc}`genetic_classifier`）；存储成本（{doc}`marimon_mcgrattan_sargent`） |
 | $N$ | （企业数量为 $n$） | 世代规模（{doc}`olg_adaptive_money`、{doc}`exchange_rate_learning`）；种群或模式规模（{doc}`exchange_rate_learning`、{doc}`genetic_classifier`） |
 
-从 {doc}`olg_adaptive_money` 开始，$R$ 专用于总回报，$M$ 专用于估计的矩阵或曲率矩阵。
+从 {doc}`olg_adaptive_money` 开始，$R$ 专用于总回报，$M$ 专用于估计的矩矩阵或曲率矩阵。
 
 *适应性预期* 指的是下文中凯根和弗里德曼的几何分布滞后，而*适应性主体*则指根据经验修正任何规则的主体——无论是预测、回归系数，还是经验法则的强度。
 
@@ -549,7 +549,7 @@ X^*_t = X^*_{t-1} + \lambda_t \bigl(X_t - X^*_{t-1}\bigr).
 
 在没有冲击、增益为常数 $\lambda_t = \lambda$ 的情况下，这就是以日历时间运行的松弛算法 {eq}`relaxation`，也就是适应性预期。
 
-当增益为 $\lambda_t = 1/t$ 时，$X^*_t$ 即为 $X_1, \ldots, X_t$ 的样本均值，是对一个常数的最小二乘估计，该模型在记号上即为 {cite:t}`Bray1982` 的模型，其反馈系数即为本讲座中的 $h'$（布雷将其记为 $b$，而在此处 $b$ 用来表示需求的斜率）。
+当增益为 $\lambda_t = 1/t$ 时，$X^*_t$ 即为 $X_1, \ldots, X_t$ 的样本均值，是对一个常数的最小二乘估计，除记号不同外，该模型就是 {cite:t}`Bray1982` 的模型，其反馈系数即为本讲座中的 $h'$（布雷将其记为 $b$，而在此处 $b$ 用来表示需求的斜率）。
 
 信念误差 $e_t = X^*_t - X^*$ 满足
 
@@ -962,13 +962,13 @@ $e$不影响真实配置这一结论确实依赖于两种货币增长率相等�
 
 在 {doc}`olg_adaptive_money` 中的世代交叠货币经济中，最小二乘学习所选择的均衡，恰恰与理性预期动态所收敛到的均衡相反（在没有赤字的情形下，是无泡沫均衡），而人类实验受试者站在适应性模型这一边。
 
-在 {doc}`exchange_rate_learning` 中的双货币模型中，适应性主体确实能够固定汇率，但只是通过使其依赖于信念的初始取值以及算法的调校方式来实现的。
+在 {doc}`exchange_rate_learning` 中的双货币模型中，适应性主体确实能够把汇率确定下来，但只是通过使其依赖于信念的初始取值以及算法的调校方式来实现的。
 
 学习算法的静止点恰好重现了这种不确定性；决定最终结果的，正是该书所称的 {ref}`历史那只死去的手 <xr_dead_hand>`，而该书也承认，这“作为确定汇率的依据，似乎是一根相当脆弱的稻草”。
 
 与其说学习选定了某一汇率，不如说它只是记住了某一汇率。
 
-在一个北原-赖特搜寻经济中，{doc}`marimon_mcgrattan_sargent` 中的分类器系统主体学会使用一种交换媒介。
+在一个清泷-赖特（Kiyotaki–Wright）搜寻经济中，{doc}`marimon_mcgrattan_sargent` 中的分类器系统主体学会使用一种交换媒介。
 
 但在 {ref}`其中一个经济体 <mms_a2>` 中——在该经济体里，投机性均衡是耐心主体唯一的平稳均衡——他们最终却选定了基本面的交易模式。
 
@@ -1204,7 +1204,7 @@ plt.show()
 :label: br_ex4
 ```
 
-缪斯的结果表明，在*每一个*预测时域$k$下，使用$\lambda = 1 - \theta$的指数平滑法都是对$X_{t+k}$的最优预测，但 {numref}`fig-br-smoothing-mse` 仅检验了$k = 1$的情形。
+穆思的结果表明，在*每一个*预测时域$k$下，使用$\lambda = 1 - \theta$的指数平滑法都是对$X_{t+k}$的最优预测，但 {numref}`fig-br-smoothing-mse` 仅检验了$k = 1$的情形。
 
 1. 请证明对于 {eq}`muth_process`，条件期望$E_t X_{t+k}$对于每一个$k \geq 1$都是相同的，它等于使用$\lambda = 1 - \theta$得到的指数平滑值，并且当$\mathbb{V}[\epsilon_t] = 1$时，$k$步预测误差的方差为$1 + (k - 1)(1 - \theta)^2$。
 1. 请在$k = 4$时通过数值方法验证这一结果，重复使用 `smoothing_mse`。
