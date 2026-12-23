@@ -225,7 +225,7 @@ print(f'largest gap where pi1 + pi2 <  1:  {worst_bad:.4f}')
 ---
 mystnb:
   figure:
-    caption: Value of full and partial information
+    caption: 完全信息与部分信息的价值
     name: fig-pi-value
 ---
 theta = np.linspace(0, 1, 1001)
@@ -302,7 +302,7 @@ for a, b in pairs:
 ---
 mystnb:
   figure:
-    caption: Two experiments that Blackwell's order does not rank
+    caption: 布莱克韦尔的序无法排序的两个实验
     name: fig-pi-blackwell
 ---
 va, vb = value(0.8, 1, theta), value(1, 0.8, theta)
@@ -458,7 +458,7 @@ print(f'  V(E_opt,  theta_L) = {value(pi1_opt, 1, tL):.4f}'
 ---
 mystnb:
   figure:
-    caption: Net value of the two menus as a function of the buyer's type
+    caption: 两种菜单的净价值与买方类型的关系
     name: fig-pi-menus
 ---
 fig, axes = plt.subplots(1, 2, figsize=(12, 4.2))
@@ -716,7 +716,7 @@ for v, lo, hi, p in menu_items(theta_g, q_unif):
 ---
 mystnb:
   figure:
-    caption: Optimal menu with uniformly distributed types
+    caption: 类型均匀分布时的最优菜单
     name: fig-pi-uniform
 ---
 fig, axes = plt.subplots(1, 2, figsize=(12, 4))
@@ -824,7 +824,7 @@ $\phi^-$ 在每个聚集点的上侧翼递减，那里密度陡峭下降；$\phi
 ---
 mystnb:
   figure:
-    caption: Bimodal type density and the resulting two-item menu
+    caption: 双峰类型密度及由此得到的两项菜单
     name: fig-pi-bimodal
 ---
 items = menu_items(theta_g, q_bi)

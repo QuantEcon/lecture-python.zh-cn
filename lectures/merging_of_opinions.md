@@ -1703,7 +1703,7 @@ for i, p in enumerate(p_paths):
     d_final[i] = d[-1]
     ax.semilogx(steps_ex[1:], d[1:], lw=0.8, alpha=0.6,
                 color='firebrick' if p > 0.5 else 'steelblue')
-ax.set_xlabel('observations $n$')
+ax.set_xlabel('观察数 $n$')
 ax.set_ylabel('$d_n$')
 ax.legend(handles=[
     Line2D([0], [0], color='steelblue', lw=2, label=r'$p < 1/2$'),
@@ -1817,9 +1817,9 @@ ax.loglog(n_vals, d_inv_m_approx, color='steelblue', lw=1.5, ls='--',
 ax.loglog(n_vals, np.ones_like(n_vals, dtype=float), color='purple',
           lw=2, label=r'$d_n$, $\mu_m = c/\sqrt{m}$')
 ax.loglog(n_vals, one_step_sqrt, color='purple', lw=1.5, ls=':',
-          label=r'one-step distance, $\mu_m = c/\sqrt{m}$')
+          label=r'单步距离，$\mu_m = c/\sqrt{m}$')
 ax.set_xlabel('$n$')
-ax.set_ylabel('total-variation distance')
+ax.set_ylabel('全变差距离')
 ax.legend(fontsize=8)
 plt.tight_layout()
 plt.show()

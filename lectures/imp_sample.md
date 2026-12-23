@@ -496,7 +496,7 @@ mc = simulate_multiple_T(jax.random.key(6), g_a, g_b,
 ---
 mystnb:
   figure:
-    caption: 'Monte Carlo and importance sampling estimates'
+    caption: '蒙特卡洛估计与重要性抽样估计'
     name: fig-imp-estimates
 ---
 imp_h1 = simulate_multiple_T(jax.random.key(7), g_a, g_b,
@@ -554,7 +554,7 @@ $$
 ```
 
 ```{code-cell} ipython3
-# importance sampling (mean and variance)
+# 重要性采样（均值和方差）
 jnp.mean(μ_L_f), jnp.var(μ_L_f)
 ```
 

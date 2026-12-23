@@ -538,7 +538,7 @@ print(f'max |voi_1 - 4h n (n - n_bar)|  '
 ---
 mystnb:
   figure:
-    caption: Equilibrium versus efficient experimentation
+    caption: 均衡实验与高效实验的比较
     name: fig-md-efficiency
 ---
 gap = n_star(mkt, A) - n_eq(mkt, A)
@@ -668,7 +668,7 @@ S形曲线及其在 $\hat\alpha = 1/3$ 处的拐点是无噪声路径的性质�
 ---
 mystnb:
   figure:
-    caption: The S-shaped diffusion path of a successful new product
+    caption: 成功新产品的S形扩散路径
     name: fig-md-diffusion
 ---
 T, dt, alpha0 = 8.0, 1e-3, 0.03
@@ -718,7 +718,7 @@ print(f'belief drift peaks at alpha = {A[np.argmax(drift)]:.4f}   '
 ---
 mystnb:
   figure:
-    caption: Price paths of the two firms
+    caption: 两家企业的价格路径
     name: fig-md-prices
 ---
 fig, ax = plt.subplots()

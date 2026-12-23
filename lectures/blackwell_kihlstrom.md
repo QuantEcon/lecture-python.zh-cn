@@ -1007,7 +1007,7 @@ plt.show()
 ---
 mystnb:
   figure:
-    caption: Demand for information with a quadratic cost
+    caption: 二次成本下的信息需求
     name: fig-blackwell-information-demand
 ---
 def gross_value(λ, prior2, U=entropy, rate=2):
@@ -1029,26 +1029,26 @@ opt_idx = int(np.argmax(net_vals))
 fig, axes = plt.subplots(1, 2, figsize=(12, 4))
 
 ax = axes[0]
-ax.plot(λ_grid, gross_vals, label="Gross value I(λ)",
+ax.plot(λ_grid, gross_vals, label="总价值 I(λ)",
         color="steelblue", linewidth=2)
-ax.plot(λ_grid, cost_vals, label=r"Cost $c\lambda^2$",
+ax.plot(λ_grid, cost_vals, label=r"成本 $c\lambda^2$",
         color="tomato", linestyle="--", linewidth=2)
-ax.plot(λ_grid, net_vals, label="Net value", color="green", linewidth=2)
+ax.plot(λ_grid, net_vals, label="净价值", color="green", linewidth=2)
 ax.axvline(λ_grid[opt_idx], color="green", linestyle=":", linewidth=2,
            label=f"λ* ≈ {λ_grid[opt_idx]:.2f}")
-ax.set_xlabel("information purchased λ", fontsize=11)
-ax.set_ylabel("value (entropy units)", fontsize=11)
+ax.set_xlabel("购买的信息量 λ", fontsize=11)
+ax.set_ylabel("价值（熵单位）", fontsize=11)
 ax.legend(fontsize=10)
 
 ax2 = axes[1]
-ax2.plot(λ_grid, marginal_vals, label="Marginal value I'(λ)",
+ax2.plot(λ_grid, marginal_vals, label="边际价值 I'(λ)",
          color="steelblue", linewidth=2)
-ax2.plot(λ_grid, marginal_cost, label=r"Marginal cost $2c\lambda$",
+ax2.plot(λ_grid, marginal_cost, label=r"边际成本 $2c\lambda$",
          color="tomato", linestyle="--", linewidth=2)
 ax2.axvline(λ_grid[opt_idx], color="green", linestyle=":", linewidth=2,
             label=f"λ* ≈ {λ_grid[opt_idx]:.2f}")
-ax2.set_xlabel("information purchased λ", fontsize=11)
-ax2.set_ylabel("marginal value / cost", fontsize=11)
+ax2.set_xlabel("购买的信息量 λ", fontsize=11)
+ax2.set_ylabel("边际价值 / 边际成本", fontsize=11)
 ax2.legend(fontsize=10)
 
 plt.tight_layout()
@@ -1538,8 +1538,8 @@ diff_ab = call_values(μ_a, c2, ts) - call_values(μ_b, c2, ts)
 fig, ax = plt.subplots(figsize=(8, 4))
 ax.plot(ts, diff_ab, linewidth=2)
 ax.axhline(0, color="black", linewidth=1)
-ax.set_xlabel("threshold $t$")
-ax.set_ylabel(r"$E[\max(p - t, 0)]$ under $\mu_a$ minus under $\mu_b$")
+ax.set_xlabel("阈值 $t$")
+ax.set_ylabel(r"$\mu_a$ 与 $\mu_b$ 下 $E[\max(p - t, 0)]$ 之差")
 plt.show()
 ```
 
@@ -1649,10 +1649,10 @@ t_grid = np.arange(1, 81)
 mi = [degroot_value(draws_experiment(θ_ex, t), c2, entropy) for t in t_grid]
 
 fig, ax = plt.subplots(figsize=(8, 4))
-ax.plot(t_grid, mi, linewidth=2, label="mutual information")
+ax.plot(t_grid, mi, linewidth=2, label="互信息")
 ax.axhline(np.log(2), color="black", linestyle="--", linewidth=1, label=r"$\log 2$")
-ax.set_xlabel("number of draws $t$")
-ax.set_ylabel("mutual information")
+ax.set_xlabel("抽取次数 $t$")
+ax.set_ylabel("互信息")
 ax.legend()
 plt.show()
 ```

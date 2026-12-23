@@ -312,7 +312,7 @@ plt.plot(x_range, g_vals, 'r-', linewidth=2, label=r'$g(x)$')
 plt.plot(x_range, m_vals, 'g--', linewidth=2, label=r'$m(x) = \frac{1}{2}(f(x) + g(x))$')
 
 plt.xlabel('x')
-plt.ylabel('density')
+plt.ylabel('密度')
 plt.legend()
 plt.show()
 ```
@@ -998,11 +998,11 @@ print(f"KL(h, Beta(a*, b*)) = {compute_KL(h, p_star):.4f}")
 
 x_grid = np.linspace(0.001, 0.999, 500)
 plt.figure(figsize=(8, 5))
-plt.plot(x_grid, h(x_grid), lw=2, label='$h$ (data)')
+plt.plot(x_grid, h(x_grid), lw=2, label='$h$（数据）')
 plt.plot(x_grid, p_star(x_grid), lw=2, ls='--',
          label=f'Beta({a_star:.3f}, {b_star:.3f})')
 plt.xlabel('x')
-plt.ylabel('density')
+plt.ylabel('密度')
 plt.legend()
 plt.show()
 ```

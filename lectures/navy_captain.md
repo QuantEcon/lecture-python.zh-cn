@@ -1508,9 +1508,9 @@ for i, π0 in enumerate(π0_grid):
                    + (1 - π_star) * (1 - PD_arr[k]) * wf.L0)
 
 plt.plot(π0_grid, V_fre_bar - V_baye_π0,
-         label=r'fixed-sample rule designed with $\pi^*$')
+         label=r'用 $\pi^*$ 设计的固定样本规则')
 plt.plot(π0_grid, V_fre_π0 - V_baye_π0,
-         label=r'fixed-sample rule designed with $\pi_0$')
+         label=r'用 $\pi_0$ 设计的固定样本规则')
 plt.axhline(0, color='k', lw=0.5)
 plt.axvline(π_star, color='k', ls=':', lw=1)
 plt.xlabel(r'$\pi_0$')

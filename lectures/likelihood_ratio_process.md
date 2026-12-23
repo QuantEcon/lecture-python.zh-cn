@@ -364,8 +364,8 @@ t_grid = np.arange(1, T+1)
 KL_fg, _ = quad(lambda w: f(w) * np.log(f(w) / g(w)), 0, 1)
 log_l_seq_f = np.log(l_seq_f)
 
-plt.plot(t_grid, np.mean(log_l_seq_f, axis=0), label=r'mean of $\log L_t$')
-plt.plot(t_grid, np.median(log_l_seq_f, axis=0), label=r'median of $\log L_t$')
+plt.plot(t_grid, np.mean(log_l_seq_f, axis=0), label=r'$\log L_t$ 的均值')
+plt.plot(t_grid, np.median(log_l_seq_f, axis=0), label=r'$\log L_t$ 的中位数')
 plt.plot(t_grid, KL_fg * t_grid, 'k--', label=r'$t \, D_{KL}(f\|g)$')
 plt.xlabel('t')
 plt.legend()
@@ -737,7 +737,7 @@ scenarios = [
     {
         "name": "KL(h,g) = KL(h,f)",
         "h_params": (2.1035, 1.35),
-        "expected": r"$\log L_t$ has no drift"
+        "expected": r"$\log L_t$ 无漂移"
     },
     {
         "name": "KL(h,g) < KL(h,f)", 
@@ -776,9 +776,9 @@ for i, scenario in enumerate(scenarios):
     ax.plot(x_range, [g(x) for x in x_range], 
         'r-', label='g', linewidth=2)
     ax.plot(x_range, [h(x) for x in x_range], 
-        'g--', label='h (data)', linewidth=2)
+        'g--', label='h（数据）', linewidth=2)
     ax.set_xlabel('w')
-    ax.set_ylabel('density')
+    ax.set_ylabel('密度')
     ax.set_title(scenario["name"], fontsize=16)
     ax.legend()
     

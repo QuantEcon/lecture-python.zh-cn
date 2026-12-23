@@ -949,7 +949,7 @@ print(f"runs with log Λ_N < -8: {np.sum(log_Λ0 < -8)} under f0, "
 
 fig, axes = plt.subplots(1, 2, figsize=(12, 4), sharey=True)
 for ax, x, title in zip(axes, (log_Λ0, log_Λ1), 
-                        ("data from $f_0$", "data from $f_1$")):
+                        ("来自 $f_0$ 的数据", "来自 $f_1$ 的数据")):
     ax.hist(x, bins=np.linspace(-8, 3, 111), density=True, alpha=0.7)
     ax.axvline(np.log(A_Λ), color='C1', linestyle='--', 
                label=r'$\log A_\Lambda$')
@@ -1038,7 +1038,7 @@ print("c values with an empty continuation region:",
 fig, ax = plt.subplots()
 ax.plot(c_grid, B_c, 'o-', lw=2, label='$B(c)$')
 ax.plot(c_grid, A_c, 's-', lw=2, label='$A(c)$')
-ax.fill_between(c_grid, B_c, A_c, alpha=0.2, label='draw again')
+ax.fill_between(c_grid, B_c, A_c, alpha=0.2, label='再次抽样')
 ax.axvline(c_bar, color='black', linestyle='--', lw=1, label=r'$\bar c$')
 ax.set_xlabel('$c$')
 ax.set_ylabel(r'$\pi$')

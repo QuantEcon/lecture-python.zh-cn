@@ -484,13 +484,13 @@ errors_f, errors_g = model_selection_analysis(T_values, model2_f, model2_g, N_si
 
 fig, ax = plt.subplots()
 
-ax.plot(T_values, errors_f, 'C0', linewidth=2, label=r'type I error $\alpha_T$')
-ax.plot(T_values, errors_g, 'C1', linewidth=2, label=r'type II error $\beta_T$')
+ax.plot(T_values, errors_f, 'C0', linewidth=2, label=r'类型 I 错误 $\alpha_T$')
+ax.plot(T_values, errors_g, 'C1', linewidth=2, label=r'类型 II 错误 $\beta_T$')
 ax.plot(T_values, 0.5 * (errors_f + errors_g), 'g--', 
-linewidth=2, label='average error')
+linewidth=2, label='平均错误')
 ax.set_xlabel('$T$')
-ax.set_ylabel('error probability')
-ax.set_title('model selection errors')
+ax.set_ylabel('错误概率')
+ax.set_title('模型选择错误')
 ax.legend()
 plt.tight_layout()
 plt.show()
@@ -570,8 +570,8 @@ def kl_rate_var(model_f, model_g):
     """
     return sum(kl_rate_terms(model_f, model_g))
 
-examples = [("Example 1", model_f, model_g),
-            ("Example 2", model2_f, model2_g)]
+examples = [("示例 1", model_f, model_g),
+            ("示例 2", model2_f, model2_g)]
 
 for name, m_f, m_g in examples:
     for label, m1, m2 in [("h_KL(f, g)", m_f, m_g), ("h_KL(g, f)", m_g, m_f)]:
@@ -1046,13 +1046,13 @@ print(f"largest mean expected increment: "
 
 fig, ax = plt.subplots()
 ax.semilogy(t_grid, inc_f, color='C0', lw=2, 
-            label=r'$E_f[\ell_t | x_{t-1}]$, mean over paths')
+            label=r'$E_f[\ell_t | x_{t-1}]$，路径均值')
 ax.semilogy(t_grid, inc_g, color='C1', lw=2, 
-            label=r'$E_g[-\ell_t | x_{t-1}]$, mean over paths')
+            label=r'$E_g[-\ell_t | x_{t-1}]$，路径均值')
 ax.axhline(h_fg, color='C0', ls='--', lw=2, label=r'$h_{KL}(f, g)$')
 ax.axhline(h_gf, color='C1', ls='--', lw=2, label=r'$h_{KL}(g, f)$')
 ax.set_xlabel('$t$')
-ax.set_ylabel('expected increment')
+ax.set_ylabel('预期增量')
 ax.legend()
 plt.show()
 ```
@@ -1142,7 +1142,7 @@ for ax, (name, m_f, m_g) in zip(axes, examples):
         avg = log_L[:, 1:] / t_grid
         ax.plot(t_grid, avg.T, color=color, alpha=0.2, lw=1)
         ax.axhline(rate, color=color, ls='--', lw=2, 
-                   label=f'theory (nature = {nature})')
+                   label=f'理论值（自然 = {nature}）')
         print(f"{name}, nature = {nature}: mean of log L_T / T = "
               f"{avg[:, -1].mean():.4f}, theory = {rate:.4f}")
     ax.set_xscale('log')
@@ -1247,9 +1247,9 @@ log_L_g = compute_likelihood_ratio_var(paths_g, model_stat_f, model_stat_g)
 fig, ax = plt.subplots()
 ax.plot(α_t, color='C0', lw=2, label=r'$\alpha_t$')
 ax.plot(β_t, color='C1', lw=2, label=r'$\beta_t$')
-ax.plot(0.5 * (α_t + β_t), 'g--', lw=2, label='average error')
+ax.plot(0.5 * (α_t + β_t), 'g--', lw=2, label='平均错误')
 ax.set_xlabel('$t$')
-ax.set_ylabel('error probability')
+ax.set_ylabel('错误概率')
 ax.legend()
 plt.show()
 

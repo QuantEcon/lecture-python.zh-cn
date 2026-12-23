@@ -1390,7 +1390,7 @@ print(f"\nlog 99 = {b:.3f};  median/mean in the Brownian limit = "
 
 ```{code-cell} ipython3
 fig, axes = plt.subplots(1, 3, figsize=(14, 4))
-for ax, (name, p_alt) in zip(axes[:2], [("Easy", 1.2), ("Hard", 1.8)]):
+for ax, (name, p_alt) in zip(axes[:2], [("容易", 1.2), ("困难", 1.8)]):
     D, T99 = results[p_alt]
     ax.hist(T99, bins=30, color="steelblue", edgecolor="white", alpha=0.8)
     ax.axvline(np.median(T99), color="crimson", lw=2,

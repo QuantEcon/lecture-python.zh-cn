@@ -744,14 +744,14 @@ asn_approx = np.array(asn_approx)
 
 fig, ax = plt.subplots()
 ax.scatter(KL_divs, mean_stopping_times, s=40, alpha=0.7, 
-           label='simulated mean stopping time')
+           label='模拟的平均停止时间')
 ax.plot(KL_divs, asn_approx, color='C1', lw=2, 
-        label="Wald's approximation")
+        label="Wald的近似")
 ax.axhline(1, color='black', linestyle='--', lw=1, label='$N = 1$')
 ax.set_xscale('log')
 ax.set_yscale('log')
 ax.set_xlabel('$KL(f_0, f_1)$', fontsize=14)
-ax.set_ylabel('mean stopping time', fontsize=14)
+ax.set_ylabel('平均停止时间', fontsize=14)
 ax.legend()
 plt.tight_layout()
 plt.show()
@@ -1431,8 +1431,8 @@ for λ in [0.0, 0.25, 0.4, 0.5, 0.75, 1.0]:
                  1 - accept_h0.mean(), n_stop.mean()])
 
 df_misspec = pd.DataFrame(rows, columns=['λ', 'KL(h,f0) - KL(h,f1)', 
-                                         'share rejecting H0', 
-                                         'mean stop time'])
+                                         '拒绝H0的比例', 
+                                         '平均停止时间'])
 df_misspec.set_index('λ').round(3)
 ```
 
