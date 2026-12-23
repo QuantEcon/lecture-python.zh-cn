@@ -891,7 +891,7 @@ plot_expected_ratio(F_a=2, F_b=1, G_a=3, G_b=1.2)
 * {doc}`merging_of_opinions` 研究了贝塔-伯努利模型，它是德菲内蒂表示 {eq}`eq_definetti_bernoulli` 的一个实例，并探讨了两位具有不同先验的贝叶斯主义者的意见何时会趋同
 * {doc}`divergence_measures` 描述了支配学习速率的库尔贝克-莱布勒散度和切尔诺夫熵
 * {doc}`wald_friedman_2` 研究了一位持有本讲座信念的决策者如何依次决定何时停止抽样
-* {doc}`navy_captain` 研究了二战时期一位美国海军上尉的直觉，即海军要求他使用的（频率派）决策规则不如亚伯拉罕·瓦尔德尚未设计的序贯规则
+* {doc}`navy_captain` 研究了二战时期一位美国海军上校的直觉，即海军要求他使用的（频率派）决策规则不如亚伯拉罕·瓦尔德尚未设计的序贯规则
 
 ## 练习
 
