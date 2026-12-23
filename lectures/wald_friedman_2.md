@@ -92,7 +92,7 @@ translation:
 - Abraham Wald的**序贯概率比检验**
 - 统计检验的**检验力**
 - 统计检验的**临界区域**
-- **最优检验**
+- **最优势检验**
 
 在这个问题的贝叶斯重构讲座中，还包含以下额外概念：
 - 模型 $f_1$ 生成数据的初始先验概率 $\pi_{-1}$
@@ -693,7 +693,7 @@ A_\Lambda = \frac{1 - \pi_{-1}}{\pi_{-1}} \frac{A}{1 - A}, \qquad
 B_\Lambda = \frac{1 - \pi_{-1}}{\pi_{-1}} \frac{B}{1 - B}
 $$ (eq:wf2_LR_thresholds)
 
-贝叶斯决策规则正是 {doc}`wald_friedman` 中沃尔德的序贯概率比检验，其似然比的阈值为$A_\Lambda$和$B_\Lambda$。
+贝叶斯决策规则正是 {doc}`wald_friedman` 中瓦尔德的序贯概率比检验，其似然比的阈值为$A_\Lambda$和$B_\Lambda$。
 
 这些阈值不依赖于$k$，因为$J$和$h$不依赖于时间。
 
@@ -718,7 +718,7 @@ print(f"B = {B:.3f}, A = {A:.3f}")
 print(f"B_Λ = {B_Λ:.2f}, A_Λ = {A_Λ:.2f}")
 ```
 
-{ref}`wald_friedman_2_ex1` 将该检验的错误概率与 {doc}`wald_friedman` 中沃尔德公式所隐含的错误概率进行了比较。
+{ref}`wald_friedman_2_ex1` 将该检验的错误概率与 {doc}`wald_friedman` 中瓦尔德公式所隐含的错误概率进行了比较。
 
 ### 模拟
 
@@ -891,7 +891,7 @@ $J$是在各决策规则上取这些线性函数的最小值，因此在$J$可�
 使用默认参数、$\pi_{-1} = 0.5$ 以及我们{ref}`上面 <wald_friedman_2_sprt>` 计算得到的阈值 $B_\Lambda$ 和 $A_\Lambda$。
 
 1. 在 $f_0$ 下模拟贝叶斯决策规则 20000 次，在 $f_1$ 下模拟 20000 次，并估计其第一类错误概率 $\alpha$（当 $f_0$ 生成数据时接受 $f_1$）和第二类错误概率 $\beta$（当 $f_1$ 生成数据时接受 $f_0$）。
-2. 在 {doc}`wald_friedman` 中，当似然比从未越过其阈值时，瓦尔德不等式 $\alpha \leq (1-\beta)/A$ 和 $\beta \leq B(1-\alpha)$ 取等号。用这些等式结合 $A = A_\Lambda$ 和 $B = B_\Lambda$ 计算检验在没有越限情况下应具有的错误概率，并将它们与你的估计值进行比较。
+2. 在 {doc}`wald_friedman` 中，当似然比从不跳过其阈值时，瓦尔德不等式 $\alpha \leq (1-\beta)/A$ 和 $\beta \leq B(1-\alpha)$ 取等号。用这些等式结合 $A = A_\Lambda$ 和 $B = B_\Lambda$ 计算检验在没有超调情况下应具有的错误概率，并将它们与你的估计值进行比较。
 3. 记录停止时刻 $N$ 处的 $\log \Lambda_N$，并绘制其在 $f_0$ 下和 $f_1$ 下的分布图。利用该图解释第 2 步中的比较结果。
 ```
 
@@ -899,7 +899,7 @@ $J$是在各决策规则上取这些线性函数的最小值，因此在$J$可�
 :class: dropdown
 ```
 
-在没有越限的情况下，$\alpha = (1-\beta)/A_\Lambda$ 且 $\beta = B_\Lambda (1-\alpha)$。
+在没有超调的情况下，$\alpha = (1-\beta)/A_\Lambda$ 且 $\beta = B_\Lambda (1-\alpha)$。
 
 求解这两个方程可得
 
@@ -964,7 +964,7 @@ plt.show()
 
 直方图中省略了 $f_0$ 下 $\log \Lambda_N < -8$ 的 494 次运行。
 
-模拟得到的 $\beta$ 远低于没有越限时的理论值，而模拟得到的 $\alpha$ 则略低于理论值。
+模拟得到的 $\beta$ 远低于没有超调时的理论值，而模拟得到的 $\alpha$ 则略低于理论值。
 
 平均而言，当检验接受 $f_1$ 时，$\log \Lambda_N$ 超出 $\log A_\Lambda$ 达 0.29；当检验接受 $f_0$ 时，$\log \Lambda_N$ 低于 $\log B_\Lambda$ 达 1.83。
 
@@ -1003,7 +1003,7 @@ plt.show()
 
 那么 $\mathbb E [c (n+1) + S(p_{n+1}) | p_n] \geq c n + S(p_n)$，因此在决策者的信念下，$c n + S(p_n)$ 是一个下鞅。
 
-根据最优停时定理，对于任何均值有限的停止规则 $N$，有 $\mathbb E [c N + S(p_N)] \geq S(p_0)$。
+根据可选停止定理，对于任何均值有限的停止规则 $N$，有 $\mathbb E [c N + S(p_N)] \geq S(p_0)$。
 
 没有任何规则能优于立即停止，因此延续区域为空。
 

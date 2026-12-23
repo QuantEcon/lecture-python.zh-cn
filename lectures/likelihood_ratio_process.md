@@ -289,7 +289,7 @@ $$
 
 {doc}`merging_of_opinions` 研究了这个似然比鞅。
 
-该讲座中的角谷定理指出，当 $\int \sqrt{f g} \, dw < 1$ 时，来自 $f$ 和来自 $g$ 的独立同分布序列的无穷分布是互相奇异的，这是另一种表达 $L_t \rightarrow 0$ 在 $g$ 下几乎必然成立的方式。
+该讲座中的角谷定理指出，当 $\int \sqrt{f g} \, dw < 1$ 时，由 $f$ 和由 $g$ 独立同分布抽取的无穷序列的分布是相互奇异的，这是另一种表达 $L_t \rightarrow 0$ 在 $g$ 下几乎必然成立的方式。
 
 为了说明这个特殊性质，我们模拟多条路径，并通过在每个时刻 $t$ 对这些路径取平均来计算 $L\left(w^t\right)$ 的无条件均值。
 
@@ -344,7 +344,7 @@ $$
 
 因此，随着模拟路径数量的增加，$L\left(w^{t}\right)$在各模拟路径上的样本均值并不会趋于稳定。
 
-{doc}`imp_sample` 遇到了与$\ell(w_t)$在$g$下方差无穷大相同的发散积分问题，因为$E\left[\ell \left(w_{t}\right)^2\bigm|q=g\right] = E\left[\ell \left(w_{t}\right)\bigm|q=f\right]$。
+{doc}`imp_sample` 也遇到了同一个发散积分，在那里它表现为$\ell(w_t)$在$g$下的方差为无穷大，因为$E\left[\ell \left(w_{t}\right)^2\bigm|q=g\right] = E\left[\ell \left(w_{t}\right)\bigm|q=f\right]$。
 
 $L\left(w^{t}\right)$的对数则表现良好。
 
@@ -893,7 +893,7 @@ def protocol_2(π_minus_1, T, rng, N=1000, F_params=(1, 1), G_params=(3, 1.2)):
 
 **注释：** 在时序协议2下，$\{w_t\}_{t=1}^T$ 是从 $h(w)$ 中独立同分布(IID)抽取的序列。在时序协议1下，$\{w_t\}_{t=1}^T$ 不是独立同分布的。它是**条件独立同分布**的 -- 意味着以概率 $\pi_{-1}$ 它是从 $f(w)$ 中独立同分布抽取的序列，以概率 $1-\pi_{-1}$ 它是从 $g(w)$ 中独立同分布抽取的序列。关于这一点的更多信息，请参见 {doc}`这篇关于可交换性的讲座 <exchangeable>`。
 
-{doc}`likelihood_bayes` 研究了一位知道数据由时序协议1支配并了解自然选择了哪种密度的贝叶斯学习者。
+{doc}`likelihood_bayes` 研究了一位知道数据由时序协议1支配并从数据中学习自然选择了哪种密度的贝叶斯学习者。
 
 {doc}`mix_model` 研究了一位错误地相信时序协议1、而数据实际上由时序协议2生成的贝叶斯学习者。
 
@@ -1381,7 +1381,7 @@ distribution_pairs = [
 
 对于差异最明显的一对分布，Chernoff界 {eq}`eq:chernoff_bound` 将 $T = 50$ 时的错误概率限制在 $\frac{1}{2} e^{-0.443 \times 50} \approx 1.2 \times 10^{-10}$ 以下。
 
-对这类分布对，从$f$和$g$各模拟几千条序列通常根本不会记录到任何错误。
+对其中好几对分布，从$f$和$g$各模拟几千条序列通常根本不会记录到任何错误。
 
 我们改用重要性抽样来计算错误概率，这是 {doc}`imp_sample` 介绍的一种技术。
 

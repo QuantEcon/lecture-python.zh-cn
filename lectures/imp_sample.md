@@ -373,7 +373,7 @@ $$
 
 所以 $\ell\left(\omega\right)$ 没有有限的方差，并且由于各次抽取是独立的，对于任意 $t$，$L\left(\omega^t\right)$ 同样没有有限的方差。
 
-{doc}`likelihood_ratio_process` 中遇到的发散积分与 $\ell(\omega)$ 在 $f$ 下的均值相同，因为 $E^g\left[\ell(\omega)^2\right] = E^f\left[\ell(\omega)\right]$。
+{doc}`likelihood_ratio_process` 中也遇到了同一个发散积分，在那里它表现为 $\ell(\omega)$ 在 $f$ 下的均值，因为 $E^g\left[\ell(\omega)^2\right] = E^f\left[\ell(\omega)\right]$。
 
 均值 $E^g\left[\ell(\omega)\right] = 1$ 是有限的，因此强大数定律仍然适用：随着抽取次数 $N$ 的增长，蒙特卡洛平均值几乎必然收敛到 $1$。
 
@@ -958,9 +958,9 @@ for T in [30, 60, 100]:
 
 在 $T = 30$ 时，两种估计值一致。
 
-在 $T = 60$ 时，标准蒙特卡洛仅依赖于少数几条满足 $L(\omega^T) < 1$ 的路径，而重要性抽样的相对标准误差接近 $1$ 个百分点。
+在 $T = 60$ 时，标准蒙特卡洛仅依赖于少数几条满足 $L(\omega^T) < 1$ 的路径，而重要性抽样的相对标准误差接近 $1\%$。
 
-在 $T = 100$ 时，标准蒙特卡洛没有记录到任何满足 $L(\omega^T) < 1$ 的路径，而重要性抽样仍能给出相对标准误差接近 $1.5$ 个百分点的估计值。
+在 $T = 100$ 时，标准蒙特卡洛没有记录到任何满足 $L(\omega^T) < 1$ 的路径，而重要性抽样仍能给出相对标准误差接近 $1.5\%$ 的估计值。
 
 ```{solution-end}
 ```

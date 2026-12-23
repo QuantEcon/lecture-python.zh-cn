@@ -119,9 +119,7 @@ $$
 
 这意味着在 $g$ 密度下，$\ell (w_t)= \frac{f\left(w_{t}\right)}{g\left(w_{t}\right)}$ 显然是一个均值为1的非负随机变量。
 
-序列的**似然比过程**
-
-$\left\{ w_{t}\right\} _{t=0}^{\infty}$ 定义如下：
+序列 $\left\{ w_{t}\right\} _{t=0}^{\infty}$ 的**似然比过程**定义如下：
 
 $$
 L\left(w^{t}\right)=\prod_{s=0}^{t} \ell (w_s),

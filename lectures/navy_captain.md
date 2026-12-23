@@ -953,7 +953,7 @@ t_idx = t_optimal - 1
 
 当$q=f_0$时，贝叶斯规则平均比频率派规则**更早**做出决定，而当$q=f_1$时则**更晚**做出决定。
 
-函数 `check_results` 会为那些在$T$之前未能做出决定的路径记录时间$T+1$。
+函数 `check_results` 会为那些截至$T$仍未做出决定的路径记录时间$T+1$。
 
 ```{code-cell} ipython3
 @jit(parallel=True)
@@ -1064,7 +1064,7 @@ $\pi_t$的鞅性质说明了这一结果。
 
 当$\pi_0 = 1/2$时，贝叶斯决策者在$\log L_t$离开区间$(\log L_B, \log L_A)$时停止，其中$L_A = A/(1-A)$，$L_B = B/(1-B)$。
 
-沃尔德对期望抽样次数的近似忽略了$\log L_t$超出阈值的幅度：
+瓦尔德对期望抽样次数的近似忽略了$\log L_t$超出阈值的幅度：
 
 $$
 E_{f_1}[N] \approx \frac{\Pr_{f_1}\{\text{接受} f_1\}\log L_B + \Pr_{f_1}\{\text{接受} f_0\}\log L_A}{-KL(f_1\|f_0)}
@@ -1092,8 +1092,8 @@ EN1_wald = (p1 * np.log(LB) + (1 - p1) * np.log(LA)) / (-KL_10)
 
 print(f"KL(f0||f1) = {KL_01:.3f}，KL(f1||f0) = {KL_10:.3f}")
 print(f"log L_A = {np.log(LA):.2f}，log L_B = {np.log(LB):.2f}")
-print(f"E_f0[N]：沃尔德近似值为{EN0_wald:.1f}，模拟值为{time_arr0.mean():.1f}")
-print(f"E_f1[N]：沃尔德近似值为{EN1_wald:.1f}，模拟值为{time_arr1.mean():.1f}")
+print(f"E_f0[N]：瓦尔德近似值为{EN0_wald:.1f}，模拟值为{time_arr0.mean():.1f}")
+print(f"E_f1[N]：瓦尔德近似值为{EN1_wald:.1f}，模拟值为{time_arr1.mean():.1f}")
 
 # f0下log L_A的平均超出量，以及f1下log L_B的平均超出量
 logL0_stop = np.log(L0_arr[np.arange(N), time_arr0 - 1])
@@ -1108,7 +1108,7 @@ print(f"平均超出量：f0下为{np.mean(logL0_stop[correctness0] - np.log(LA)
 
 在$f_1$下，$\log L_t$向$\log L_B$漂移的速度不到它在$f_0$下向$\log L_A$漂移速度的一半。
 
-沃尔德近似给出$E_{f_1}[N]\approx 8.3$，接近模拟值$9.1$。
+瓦尔德近似给出$E_{f_1}[N]\approx 8.3$，接近模拟值$9.1$。
 
 它给出的$E_{f_0}[N]\approx 3.4$则远低于模拟值$6.0$。
 

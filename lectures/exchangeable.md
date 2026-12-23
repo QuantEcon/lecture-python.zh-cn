@@ -54,7 +54,7 @@ translation:
 
 我们涉及由 {cite:t}`definetti` 发明的贝叶斯统计推断的基础。
 
-德·芬内蒂的工作对经济学家的相关性在David Kreps的 {cite}`Kreps88` 第11章中得到了有力的阐述。
+德菲内蒂的工作对经济学家的相关性在David Kreps的 {cite}`Kreps88` 第11章中得到了有力的阐述。
 
 我们下面研究的一个例子是 {doc}`odu` 的一个关键组成部分。
 
@@ -73,7 +73,7 @@ translation:
 
 你可以在 [这里](https://en.wikipedia.org/wiki/Exchangeable_random_variables) 阅读关于可交换性的内容。
 
-德·芬内蒂定理指出，一个无限可交换序列是**条件独立同分布**的：它在以观察者未知其取值的某个随机变量为条件时是独立同分布的。[^condind]
+德菲内蒂定理指出，一个无限可交换序列是**条件独立同分布**的：它在以观察者未知其取值的某个随机变量为条件时是独立同分布的。[^condind]
 
 我们想要回答*基于什么条件*这个问题。
 
@@ -888,7 +888,7 @@ plot_expected_ratio(F_a=2, F_b=1, G_a=3, G_b=1.2)
 * {doc}`likelihood_ratio_process` 描述了**似然比过程**及其在频率派和贝叶斯统计理论中的作用
 * {doc}`likelihood_bayes` 研究了似然比过程如何驱动后验概率 $\pi_t$，并证明 $\pi_t$ 在决策者的主观分布 {eq}`eq_definetti` 下是一个鞅
 * {doc}`mix_model` 研究了一位使用本讲座统计模型的决策者，而自然实际上每期都重新混合 $F$ 和 $G$ 的情形
-* {doc}`merging_of_opinions` 研究了贝塔-伯努利模型，它是德·费内蒂表示 {eq}`eq_definetti_bernoulli` 的一个实例，并探讨了两位具有不同先验的贝叶斯主义者的意见何时会趋同
+* {doc}`merging_of_opinions` 研究了贝塔-伯努利模型，它是德菲内蒂表示 {eq}`eq_definetti_bernoulli` 的一个实例，并探讨了两位具有不同先验的贝叶斯主义者的意见何时会趋同
 * {doc}`divergence_measures` 描述了支配学习速率的库尔贝克-莱布勒散度和切尔诺夫熵
 * {doc}`wald_friedman_2` 研究了一位持有本讲座信念的决策者如何依次决定何时停止抽样
 * {doc}`navy_captain` 研究了二战时期一位美国海军上尉的直觉，即海军要求他使用的（频率派）决策规则不如亚伯拉罕·瓦尔德尚未设计的序贯规则
@@ -1013,7 +1013,7 @@ $E[W_0] = E[W_1] = 1/2$，$E[W_0 W_1] = 0$，因此 $\textrm{Cov}(W_0, W_1) = -1
 
 3. 计算在 $F$ 下和在 $G$ 下，路径间 $\log(\pi_t / (1 - \pi_t))$ 中位数随 $t$ 变化的斜率。将它们与 $KL(f, g)$ 和 $-KL(g, f)$ 进行比较。
 
-4. 计算 $\log(1 - E_f[\pi_t])$ 随 $t$ 变化的斜率，并将其与 $-C(f, g)$ 进行比较，其中 $C(f, g)$ 是切诺夫熵。
+4. 计算 $\log(1 - E_f[\pi_t])$ 随 $t$ 变化的斜率，并将其与 $-C(f, g)$ 进行比较，其中 $C(f, g)$ 是切尔诺夫熵。
 
 第 4 部分提示：罕见路径主导了 $1 - E_f[\pi_t]$ 的值，因此对于较大的 $t$，普通的蒙特卡洛估计并不精确。
 
@@ -1109,7 +1109,7 @@ print(f"slope of median log odds under G: {slope_G:.3f}, -KL(g, f) = {-KL_gf:.3f
 
 第 4 部分。
 
-我们计算切诺夫熵及其最小值点 $s^*$。
+我们计算切尔诺夫熵及其最小值点 $s^*$。
 
 ```{code-cell} ipython3
 A = lambda s: quad(lambda w: f(w)**s * g(w)**(1 - s), 0, 1)[0]

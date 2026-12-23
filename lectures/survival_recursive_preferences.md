@@ -622,7 +622,7 @@ $$ (eq:consumption_rates)
    风险份额为 $\pi$ 的投资组合的主观确定性等价收益为 $r + \pi \sigma_Y \lambda^n - \frac{1}{2}\gamma \pi^2 \sigma_Y^2$。
    证明最优份额重现了 {eq}`eq:portfolio`，且最大化的确定性等价收益为 $\mathrm{CE}^n = r + (\lambda^n)^2/(2\gamma)$。
 
-2. 令 $c^n = (y^n)^{-1}$，令 $\mu_V^n = \mathrm{CE}^n - c^n$ 为主体 $n$ 财富的主观确定性等价增长率，它也是其消费的增长率。
+2. 令 $c^n = (y^n)^{-1}$，令 $\mu_V^n = \mathrm{CE}^n - c^n$ 为主体 $n$ 财富的主观确定性等价增长率，它也是其消费的主观确定性等价增长率。
    利用面对固定投资机会的 Epstein-Zin 投资者的 Hamilton-Jacobi-Bellman 方程，证明 $c^n = \beta - (1-\rho)\mu_V^n$，从而 $\mu_V^n = (\mathrm{CE}^n - \beta)/\rho$。
 
 3. 证明 $\mu_V^2 = \mu_Y + \omega^2\sigma_Y + \frac{1}{2}(1-\gamma)\sigma_Y^2$，从而 $c^2$ 重现了 {eq}`eq:wc_ratio`。
@@ -1159,7 +1159,7 @@ $$
 
 - (a) 当且仅当 $\rho < \gamma/(1+\gamma)$ 时两者都生存；
 - (b) 主体 1 永远不会占主导，因为条件 (i) 和条件 (ii') 不能同时成立；
-- (c) 若 $\rho > \gamma/(1+\gamma)$ 且 $\gamma \geq 1$ 或 $\rho < \gamma/(1-\gamma)$，则主体 2 占主导；
+- (c) 若 $\rho > \gamma/(1+\gamma)$，并且 $\gamma \geq 1$ 与 $\rho < \gamma/(1-\gamma)$ 两者之一成立，则主体 2 占主导；
 - (d) 若 $\gamma < 1$ 且 $\rho > \gamma/(1-\gamma)$，则任一主体都可能占主导。
 
 *第 3 部分。*
@@ -1239,7 +1239,7 @@ plt.show()
 print(f"the total crosses zero at γ = {γ_star:.3f}")
 ```
 
-此图将财富增长差异 $\lim_{\upsilon \searrow 0}[m_A^1 - m_A^2] = \lim_{\upsilon \searrow 0} m_\vartheta / \gamma$ 分解为三项，针对一个乐观主体(ω^1 = {0.25}，$\omega^2 = 0$)，其 IES $= 1/\rho \approx 1.49$，$\sigma_Y = 0.02$。
+此图将财富增长差异 $\lim_{\upsilon \searrow 0}[m_A^1 - m_A^2] = \lim_{\upsilon \searrow 0} m_\vartheta / \gamma$ 分解为三项，针对一个乐观主体($\omega^1 = 0.25$，$\omega^2 = 0$)，其 IES $= 1/\rho \approx 1.49$，$\sigma_Y = 0.02$。
 
 - 风险溢价项(蓝色)始终为正，因为乐观主体超配了风险资产并赚取了股权溢价。
 - 波动率项(红色虚线)为负且在低 $\gamma$ 时较大，反映了持有波动投资组合的成本。
@@ -1522,7 +1522,7 @@ for t in [200, 500, 1000, 2000]:
 
 $\vartheta$ 的波动率为 $0.1$，因此在 $t = 200$ 时，$\vartheta_t$ 的均值 $-1$ 在量级上小于其标准差 $1.41$。
 
-下表将 50 条模拟路径中 $\upsilon_t < 1/2$ 的比例与概率 $P(\vartheta_t < 0) = \Phi(0.05\sqrt{t})$ 进行了比较，其中 $\Phi$ 是标准正态分布函数。
+上表将 50 条模拟路径中 $\upsilon_t < 1/2$ 的比例与概率 $P(\vartheta_t < 0) = \Phi(0.05\sqrt{t})$ 进行了比较，其中 $\Phi$ 是标准正态分布函数。
 
 在 $t = 200$ 时，约有四分之三的路径满足 $\upsilon_t < 1/2$；到 $t = 2000$ 时，几乎所有路径都满足这一条件。
 

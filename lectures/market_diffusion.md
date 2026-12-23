@@ -519,7 +519,7 @@ v_2 - n p_2 = 2h\, n (n - \bar n),
 v_1 - (1 - n) p_1 = 4h\, n (n - \bar n) .
 $$
 
-由延森不等式，当 $\alpha \in (0, 1)$ 时 $n = \sqrt{E_\alpha[n_i^2]} > E_\alpha[n_i] = \bar n$，
+由詹森不等式，当 $\alpha \in (0, 1)$ 时 $n = \sqrt{E_\alpha[n_i^2]} > E_\alpha[n_i] = \bar n$，
 这使得两个差距都为正。
 
 ```{code-cell} ipython3
@@ -954,7 +954,7 @@ $\mu_H - \mu_L < 2h$。
 
 设 $d_i = (\mu_i - s)/h$。
 
-高效份额与完全信息下的均衡份额分别为 $m_i = (1 + d_i)/2$ 和
+完全信息下的高效份额与均衡份额分别为 $m_i = (1 + d_i)/2$ 和
 $n_i = (1 + d_i/3)/2$，因此 $m_i^2 - n_i^2 = \varphi(d_i)/9$，其中
 $\varphi(d) = d(3 + 2d)$。
 
@@ -1061,7 +1061,7 @@ print(f'minimum of V1\'\'  {V1pp.min():.4f}    minimum of V2\'\'  {V2pp.min():.4
 $h(n_H - n_L)^2\alpha$，而 $\Sigma^2(\alpha) \approx (\mu_H - \mu_L)^2\alpha^2/\sigma^2$。
 
 因此 $V_2''(\alpha) \approx 2h(n_H - n_L)^2\sigma^2/\bigl(n_L(\mu_H - \mu_L)^2\alpha\bigr)$，
-所以 $\alpha V_2''(\alpha)$ 收敛于一个正常数，在 $\alpha = 1$ 附近用 $1 - \alpha$ 代替 $\alpha$，同样的结论对 $V_1''$ 也成立。
+所以 $\alpha V_2''(\alpha)$ 收敛于一个正常数，同样的结论对 $V_1''$ 也成立，在 $\alpha = 1$ 处以 $1 - \alpha$ 代替 $\alpha$ 后亦然。
 
 信念展开的影子价值 $V_i''$ 以 $1/\alpha$ 的速度增长，但实验使信念展开的速度 $\Sigma^2$ 却以 $\alpha^2$ 的速度下降。
 
@@ -1294,7 +1294,7 @@ $e^{\ell_t} = \alpha_t/(1-\alpha_t)$ 构成一个鞅：$\ell$ 的漂移 $-\kappa
 可选停止定理给出信念从0.03达到0.9的概率为
 $(0.03/0.97)/9 \approx 0.0034$，因此几乎可以肯定它永远不会达到，期望命中时间为无穷大。
 
-信念从0.97下降到0.1所需的时间遵循第2部分中对 $-\ell$ 应用的论证，其中距离
+信念从0.97下降到0.1所需的时间可将第2部分的论证应用于 $-\ell$ 得到，其中距离
 $|\ell^* - \ell_0| = \log 9 + \log(0.97/0.03)$ 相同，因此上下界也相同。
 
 ```{code-cell} ipython3
