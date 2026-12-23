@@ -19,6 +19,7 @@ translation:
     Escape dynamics as a control problem: 作为控制问题的逃逸动态
     The changed-measure escape path: 变测度逃逸路径
     The race of four ODEs: 四条常微分方程的竞速
+    Escapes as exponential tilts: 逃逸作为指数倾斜
     Mean dynamics reinforce the escape: 均值动态强化逃逸
     The experimentation trap: 试验陷阱
     Simulating escapes: 模拟逃逸
@@ -74,6 +75,8 @@ CWS 表明，这些逃逸受它们自身的常微分方程支配，该方程由*
 
 {ref}`en_simulation` 对模型进行了模拟，发现在本系列讲座所采用的增益水平下，逃逸实际上频繁发生，而非罕见事件。
 
+{ref}`en_tilts` 在 {doc}`information_projections` 的意义下，将逃逸描述为冲击分布的指数倾斜，并以 KL 散度对其定价。
+
 我们使用便于分析处理的**静态**模型，其中政府将失业率对当期通货膨胀和一个常数项进行回归。
 
 {doc}`phillips_learning` 模拟了 CWS 中更丰富的*动态*模型，其中政府的回归还包含滞后项；我们将在本讲座接近结尾处对两者进行比较。
@@ -91,6 +94,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from scipy.integrate import solve_ivp
 from scipy.linalg import solve_discrete_are
+from scipy.optimize import minimize_scalar
 ```
 
 ## 模型
@@ -594,6 +598,102 @@ for name, f in pairs.items():
 因此，组合 1 赢得了这场竞速，它所诱导出的逃逸强制项正是 {eq}`en_force` 中的 $R^{-1}(\sigma_1\sigma_2, 0)^\top$。
 
 CWS 将获胜者的速度描述为远大于其余三者；而上表显示，这一点只在逃逸路径沿途成立，而非在起点处成立。
+
+(en_tilts)=
+## 逃逸作为指数倾斜
+
+配对 1 用一个将概率 $1/2$ 赋给 $(1, 1)$ 和 $(-1, -1)$ 各自的分布替换了四个等概率的冲击实现，这样每一期都有 $W_1 W_2 = 1$。
+
+该分布是真实冲击分布的一族**指数倾斜**的极限，其含义与 {doc}`information_projections` 中所述相同。
+
+对每个实数 $\eta$，令
+
+$$
+q_\eta(w) = \frac{\exp(\eta \, w_1 w_2)}{4 \cosh \eta} ,
+\qquad w \in \{-1, 1\}^2 .
+$$
+
+在 $q_\eta$ 下，$W_1 W_2$ 的均值为 $m = \tanh \eta$，而 $W_1$ 和 $W_2$ 各自仍以概率 $1/2$ 取值 $\pm 1$。
+
+由于 $W_2$ 保持其分布不变，$R$ 仍然遵循其均值动态。
+
+最小二乘更新仅通过冲击的一阶矩和二阶矩依赖于冲击，而倾斜只改变了 $W_1 W_2$ 的均值，所以在 $q_\eta$ 下对更新取平均，会给 $\bar g$ 添加强制项 $m \, (\sigma_1 \sigma_2, 0)^\top$。
+
+大小为 $m$ 的倾斜将信念朝配对 1 的方向推动，强度为其 $m$ 倍。
+
+配对 1 是极限 $m \to 1$，只有当 $\eta \to \infty$ 时才能达到，这正如 {doc}`information_projections` 中均值为 $6$ 的骰子分布是参数发散的倾斜的极限一样。
+
+大偏差理论为每种倾斜定了价。
+
+根据萨诺夫定理（如 {doc}`information_projections` 中所述），$n$ 期冲击的经验频率接近 $q_\eta$ 的概率以 $\exp(-n D(q_\eta \| q_0))$ 的速度衰减，其中 $q_0$ 是真实分布，且
+
+$$
+D(q_\eta \| q_0) = \frac12 \left[ (1 + m) \log(1 + m) + (1 - m) \log(1 - m) \right] \equiv L(m) ,
+$$ (en_tilt_cost)
+
+其在 $m = 1$ 处等于 $\log 2$。
+
+$L$ 是倾斜的对数配分函数 $\log \mathbb{E} \exp(\eta W_1 W_2) = \log \cosh \eta$ 的勒让德变换 {eq}`pl_legendre`，所以 {eq}`en_tilt_cost` 从上方界定了由恒定倾斜驱动的路径上行动泛函 {eq}`pl_action` 的被积函数。
+
+一条耗时 $t = n \varepsilon$ 的路径，其概率量级为 $\exp(-t L(m) / \varepsilon)$，所以其代价 $t \, L(m)$ 与 {eq}`en_control` 中的 $\bar S$ 以相同单位度量。
+
+我们在恒定倾斜下计算逃逸，并找出代价最小的那种。
+
+```{code-cell} ipython3
+def tilt_cost(m):
+    "KL divergence (en_tilt_cost) of the tilt with E[W1 W2] = m from the true shocks."
+    if m == 1:
+        return np.log(2)
+    return 0.5 * ((1 + m) * np.log1p(m) + (1 - m) * np.log1p(-m))
+
+
+def tilted_escape(m, t_max=400):
+    "Conditional mean dynamics under the tilt with E[W1 W2] = m."
+    f = lambda γ, mod: m * np.array([mod.σ1 * mod.σ2, 0.0])
+    return solve_ivp(cond_ode, [0, t_max], z0, args=(model, f), events=left_circle,
+                     max_step=0.05, rtol=1e-9, atol=1e-11)
+
+
+cheapest = minimize_scalar(lambda m: tilted_escape(m).t[-1] * tilt_cost(m),
+                           bounds=(0.021, 0.1), method="bounded", options={"xatol": 1e-5})
+
+print(f"{'tilt m':>8s} {'exit time':>10s} {'cost t·L(m)':>12s} {'exit slope':>11s} {'exit x':>7s}")
+for m in (1.0, 0.5, 0.2, 0.1, 0.05, cheapest.x, 0.02):
+    s = tilted_escape(m)
+    γ_end = s.y[:2, -1]
+    if s.status == 1:
+        print(f"{m:8.4f} {s.t[-1]:10.3f} {s.t[-1] * tilt_cost(m):12.2e} "
+              f"{γ_end[0]:11.4f} {model.x(γ_end):7.3f}")
+    else:
+        print(f"{m:8.4f} {'never':>10s}   beliefs settle at "
+              f"({γ_end[0]:.3f}, {γ_end[1]:.2f}), x = {model.x(γ_end):.2f}")
+```
+
+每一种能够逃逸的倾斜都几乎在同一点离开圆，斜率介于 $-0.023$ 与 $-0.026$ 之间，通货膨胀接近 $0.12$。
+
+倾斜决定了信念沿路径移动的速度；路径本身几乎不变。
+
+CWS 的变测度，即倾斜 $m = 1$，逃逸最快，在 $t = 0.34$ 时逃逸，但代价也最高，为 $0.24$。
+
+较弱的倾斜耗时更长、代价更小，直至倾斜约为 $m = 0.0225$ 时，在 $t \approx 3.1$ 处逃逸，代价约为 $8 \times 10^{-4}$。
+
+在 $m = 0.02$ 以下，均值动态占主导，信念将在自我确认均衡附近稳定下来。
+
+代价最小的恒定倾斜复现了 CWS 图 4 中主导路径的时间点，即约在 $t = 3$ 时离开，以及其表 1 中的出口斜率 $-0.025$。
+
+其代价是 $\bar S$ 的一个上界，因为更便宜的逃逸可能会沿路径改变倾斜，或对冲击的其他统计量进行倾斜；CWS 发现 $\bar S \approx 5 \times 10^{-4}$。
+
+这解释了 CWS 脚注 14 中的警告。
+
+变测度是极端的倾斜：它最先到达边界，但它远不如温和倾斜的可能性大，而主导逃逸正是使用这些温和倾斜。
+
+本讲座的冲击是高斯分布的，而 CWS 的变测度论证使用的是二项冲击。
+
+对于方差始终为一的高斯冲击而言，满足 $\mathbb{E}[W_1 W_2] = m$ 的代价最小的分布是相关系数为 $m$ 的二元正态分布，其与真实分布的 KL 散度为 $-\frac12 \log(1 - m^2)$；在 $m = 0.0225$ 处，它与 $L(m)$ 的差异小于 $10^{-7}$。
+
+卷首语用文字陈述了 {doc}`information_projections` 中的条件极限定理。
+
+在以发生逃逸为条件时，冲击看起来就像是从其真实分布向能产生逃逸的那组分布做 e-投影所得的分布中抽取的，即那些不太可能的分布中最有可能的一个。
 
 (en_vector_field)=
 ## 均值动态强化逃逸
