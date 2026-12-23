@@ -489,7 +489,7 @@ def plot_government(g, ref, title, sum_label, start='1958'):
 ---
 mystnb:
   figure:
-    caption: "Classical government: recommended and actual inflation, and the sum of coefficients on current and lagged inflation (book Figure 9.1)"
+    caption: "古典政府：建议的与实际的通货膨胀率，以及当期和滞后通货膨胀的系数之和（原书图 9.1）"
     name: fig-ppe-classical
 ---
 plot_government(gov['C'], 0, 'Classical identification',
@@ -508,7 +508,7 @@ plot_government(gov['C'], 0, 'Classical identification',
 ---
 mystnb:
   figure:
-    caption: "Keynesian government: recommended and actual inflation, and the sum of coefficients on lagged inflation (book Figure 9.2a)"
+    caption: "凯恩斯政府：建议的与实际的通货膨胀率，以及滞后通货膨胀的系数之和（原书图 9.2a）"
     name: fig-ppe-keynesian
 ---
 plot_government(gov['K'], 1, 'Keynesian identification', 'sum on lagged $y$')
@@ -538,7 +538,7 @@ plot_government(gov['K'], 1, 'Keynesian identification', 'sum on lagged $y$')
 ---
 mystnb:
   figure:
-    caption: "Keynesian government: 95% and 99% confidence ellipses for the sum of weights on lagged inflation and the constant (book Figure 9.2b)"
+    caption: "凯恩斯政府：滞后通货膨胀权重之和与常数项的 95% 和 99% 置信椭圆（原书图 9.2b）"
     name: fig-ppe-ellipses
 ---
 def ellipse(center, cov, level, n=200):
@@ -625,7 +625,7 @@ for s in 'CK':
 ---
 mystnb:
   figure:
-    caption: "Actual inflation, the Keynesian government's recommendation, and the long-run inflation rate its plan aimed for"
+    caption: "实际通货膨胀率、凯恩斯政府的建议，以及其计划所瞄准的长期通货膨胀率"
     name: fig-ppe-plans
 ---
 fK, fC = gov['K']['frame'].loc['1958':], gov['C']['frame'].loc['1958':]

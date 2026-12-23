@@ -975,7 +975,7 @@ print(f"\nmean inflation is back to {0.5 * model.θ * model.U_star} at τ = "
 ---
 mystnb:
   figure:
-    caption: "Classical adaptive model under a constant gain: recurrent escapes toward Ramsey"
+    caption: "常数增益下的古典适应性模型：反复朝拉姆齐结果逃逸"
     name: fig-learn-cgain
 ---
 cg = simulate(model, λ=0.975, T_prior=300, n=1000, seed=1)

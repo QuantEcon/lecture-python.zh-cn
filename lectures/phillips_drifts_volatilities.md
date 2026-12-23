@@ -380,7 +380,7 @@ data = prepare_data(data_url)
 ---
 mystnb:
   figure:
-    caption: Observed $\pi_t$, $u_t$, and $i_t$, 1948Q2--2000Q4
+    caption: $\pi_t$、$u_t$ 和 $i_t$ 的观测值，1948Q2--2000Q4
     name: fig-csdv-historical-data
 ---
 dates_raw = data['raw_dates']
@@ -822,7 +822,7 @@ $Q$ 的迹衡量的是系数漂移的总体速率，$\operatorname{tr}(Q)=0$ 对
 ---
 mystnb:
   figure:
-    caption: Posterior $\operatorname{tr}(Q)$ and prior $\operatorname{tr}(\bar Q)$
+    caption: $\operatorname{tr}(Q)$ 的后验分布与先验值 $\operatorname{tr}(\bar Q)$
     name: fig-csdv-drift-rate
 ---
 trace_q = posterior['trace_q'][burn:]
@@ -902,7 +902,7 @@ pd.DataFrame({
 ---
 mystnb:
   figure:
-    caption: Posterior mean VAR coefficients $E(\theta_t\mid T)$
+    caption: VAR 系数的后验均值 $E(\theta_t\mid T)$
     name: fig-csdv-coefficient-paths
 ---
 θ_mean = posterior['θ'].mean(axis=0)
@@ -951,7 +951,7 @@ r_mean = mean_innovation_covariance(posterior['h'], posterior['β'])
 ---
 mystnb:
   figure:
-    caption: Standard deviations and correlations implied by $E(R_t\mid T)$
+    caption: $E(R_t\mid T)$ 所隐含的标准差与相关系数
     name: fig-csdv-volatility-correlation
 ---
 variances = ((0, 'Nominal interest'), (2, 'Inflation'), (1, 'Unemployment'))
@@ -988,7 +988,7 @@ plt.show()
 ---
 mystnb:
   figure:
-    caption: Generalized innovation variance $\log |E(R_t\mid T)|$
+    caption: 广义创新方差 $\log |E(R_t\mid T)|$
     name: fig-csdv-total-variance
 ---
 years = np.floor(dates + 1e-8).astype(int)
@@ -1078,7 +1078,7 @@ core_inflation, natural_rate = local_means(θ_mean)
 ---
 mystnb:
   figure:
-    caption: Core inflation $\bar\pi_t$ and the natural rate $\bar u_t$
+    caption: 核心通货膨胀 $\bar\pi_t$ 与自然失业率 $\bar u_t$
     name: fig-csdv-local-means
 ---
 annual = np.array([np.flatnonzero(years == year)[-1]
@@ -1195,7 +1195,7 @@ white_noise = 1 / (2 * np.pi)
 ---
 mystnb:
   figure:
-    caption: Normalized zero-frequency spectrum $g_{\pi\pi}(0,t)$
+    caption: 零频率处的归一化谱 $g_{\pi\pi}(0,t)$
     name: fig-csdv-inflation-persistence
 ---
 fig, ax = plt.subplots()
@@ -1235,7 +1235,7 @@ $AR(1)$”系数。
 ---
 mystnb:
   figure:
-    caption: Normalized inflation spectrum $g_{\pi\pi}(\omega,t)$
+    caption: 通货膨胀的归一化谱 $g_{\pi\pi}(\omega,t)$
     name: fig-csdv-inflation-spectra
 ---
 spectrum_frequencies = np.linspace(0, 0.5, 41)
@@ -1286,7 +1286,7 @@ feature_draws = posterior_feature_draws(posterior, annual)
 ---
 mystnb:
   figure:
-    caption: Posterior medians and pointwise 90 percent intervals for $\bar\pi_t$, $\bar u_t$, and $g_{\pi\pi}(0,t)$
+    caption: $\bar\pi_t$、$\bar u_t$ 和 $g_{\pi\pi}(0,t)$ 的后验中位数与逐点 90% 区间
     name: fig-csdv-feature-uncertainty
 ---
 feature_specs = (('core', 'core inflation (%)'),
@@ -1317,7 +1317,7 @@ plt.show()
 ---
 mystnb:
   figure:
-    caption: Core inflation $\bar\pi_t$ and persistence $g_{\pi\pi}(0,t)$
+    caption: 核心通货膨胀 $\bar\pi_t$ 与持续性 $g_{\pi\pi}(0,t)$
     name: fig-csdv-core-persistence
 ---
 fig, ax = plt.subplots()
@@ -1404,7 +1404,7 @@ print(f'share of dates with |ψ_3| < 1: {np.mean(np.abs(ψ3) < 1):.3f}')
 ---
 mystnb:
   figure:
-    caption: Activism coefficient $\mathcal A_t=\psi_{1t}/(1-\psi_{3t})$ at the posterior mean
+    caption: 后验均值处的积极程度系数 $\mathcal A_t=\psi_{1t}/(1-\psi_{3t})$
     name: fig-csdv-policy-activism
 ---
 fig, ax = plt.subplots()
@@ -1652,7 +1652,7 @@ $\operatorname{tr}(Q)$ 在所有扫描（包括预烧期）中的轨迹，展示
 ---
 mystnb:
   figure:
-    caption: $\operatorname{tr}(Q)$ at every sweep
+    caption: 每次扫描的 $\operatorname{tr}(Q)$
     name: fig-csdv-trace
 ---
 fig, ax = plt.subplots(figsize=(9, 3.5))

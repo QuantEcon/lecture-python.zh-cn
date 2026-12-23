@@ -207,7 +207,7 @@ print(f"check g_bar = {model.g_bar(γ_sce)}")
 ---
 mystnb:
   figure:
-    caption: The unique self-confirming equilibrium in belief space
+    caption: 信念空间中唯一的自我确认均衡
     name: fig-esc-sce
 ---
 γ1_grid = np.linspace(-2, 1, 200)
@@ -461,7 +461,7 @@ infl = -intercept * slope / (1 + slope**2)
 ---
 mystnb:
   figure:
-    caption: The changed-measure escape path and the inflation rate along it
+    caption: 变测度逃逸路径及沿该路径的通货膨胀率
     name: fig-esc-dominant-path
 ---
 fig, axes = plt.subplots(1, 2, figsize=(12, 5))
@@ -715,7 +715,7 @@ def simulate_path(model, ε, n_periods, seed=0):
 ---
 mystnb:
   figure:
-    caption: A simulated path of the static model with gain 0.02
+    caption: 增益为 0.02 时静态模型的一条模拟路径
     name: fig-esc-sim-path
 ---
 ε = 0.02

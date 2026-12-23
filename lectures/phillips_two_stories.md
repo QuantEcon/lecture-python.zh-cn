@@ -134,7 +134,7 @@ inflation_ma = inflation.rolling(13, center=True).mean()
 ---
 mystnb:
   figure:
-    caption: Monthly CPI inflation, 13-month centered moving average, 1948-1999
+    caption: 月度 CPI 通货膨胀率，13 个月居中移动平均，1948-1999 年
     name: fig-ts-inflation
 ---
 fig, ax = plt.subplots(figsize=(9, 5))
@@ -177,7 +177,7 @@ data.head()
 ---
 mystnb:
   figure:
-    caption: Monthly unemployment (white men 20+) and inflation (13-month centered moving average)
+    caption: 月度失业率（20 岁及以上白人男性）与通货膨胀率（13 个月居中移动平均）
     name: fig-ts-raw-series
 ---
 fig, ax = plt.subplots(figsize=(9, 5))
@@ -211,7 +211,7 @@ print(f"filtered sample: {bk.index[0]:%Y-%m} to {bk.index[-1]:%Y-%m}")
 ---
 mystnb:
   figure:
-    caption: Business-cycle components of inflation and unemployment, Baxter-King bandpass filter
+    caption: 通货膨胀与失业率的商业周期成分，Baxter-King 带通滤波
     name: fig-ts-bandpass
 ---
 fig, ax = plt.subplots(figsize=(9, 5))
@@ -239,7 +239,7 @@ plt.show()
 ---
 mystnb:
   figure:
-    caption: "Inflation against unemployment, 1960-1982: smoothed series and business-cycle components"
+    caption: "通货膨胀与失业率的关系，1960-1982 年：平滑后的序列与商业周期成分"
     name: fig-ts-scatter-6082
 ---
 sub = slice('1960', '1982')
@@ -583,7 +583,7 @@ print(f"13-month centered average available through "
 ---
 mystnb:
   figure:
-    caption: Inflation extended to the present, with the book's window shaded
+    caption: 延伸至今的通货膨胀率，阴影部分为原书的时间窗口
     name: fig-ts-inflation-long
 ---
 fig, ax = plt.subplots(figsize=(11, 5))
@@ -622,7 +622,7 @@ plt.show()
 ---
 mystnb:
   figure:
-    caption: Unemployment and inflation since 1990
+    caption: 1990 年以来的失业率与通货膨胀率
     name: fig-ts-recent
 ---
 recent = slice('1990', None)
@@ -675,7 +675,7 @@ print(f"last month at or below 2%:     {at_or_below_2.index[-1]:%Y-%m}")
 ---
 mystnb:
   figure:
-    caption: The inflation-unemployment scatter across three eras
+    caption: 三个时代的通货膨胀与失业率散点图
     name: fig-ts-three-eras
 ---
 scatter_data = pd.concat([inflation_yoy.rename('inflation'),

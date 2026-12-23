@@ -474,7 +474,7 @@ print('last quarter of the sample:', sample_end)
 ---
 mystnb:
   figure:
-    caption: Observed $\pi_t$, $u_t$, and $i_t$ in the extended sample
+    caption: 扩展样本中 $\pi_t$、$u_t$ 和 $i_t$ 的观测值
     name: fig-csdv2-data
 ---
 shown = spliced[spliced['date'] >= 1959]
@@ -538,7 +538,7 @@ pd.Series({
 ---
 mystnb:
   figure:
-    caption: Posterior $\operatorname{tr}(Q)$ in the extended sample and prior $\operatorname{tr}(\bar Q)$
+    caption: 扩展样本中 $\operatorname{tr}(Q)$ 的后验分布与先验值 $\operatorname{tr}(\bar Q)$
     name: fig-csdv2-drift-rate
 ---
 fig, ax = plt.subplots()
@@ -579,7 +579,7 @@ pd.Series({
 ---
 mystnb:
   figure:
-    caption: Standard deviations and correlations implied by $E(R_t\mid T)$, extended sample
+    caption: $E(R_t\mid T)$ 所隐含的标准差与相关系数，扩展样本
     name: fig-csdv2-volatility-correlation
 ---
 r_mean = mean_innovation_covariance(posterior['h'], posterior['β'])
@@ -630,7 +630,7 @@ pd.DataFrame({
 ---
 mystnb:
   figure:
-    caption: Generalized innovation variance $\log |E(R_t\mid T)|$, extended sample
+    caption: 广义新息方差 $\log |E(R_t\mid T)|$，扩展样本
     name: fig-csdv2-total-variance
 ---
 logdet_r = np.linalg.slogdet(r_mean)[1]
@@ -686,7 +686,7 @@ pd.DataFrame({
 ---
 mystnb:
   figure:
-    caption: Posterior medians and pointwise 90 percent intervals for $\bar\pi_t$, $\bar u_t$, and $g_{\pi\pi}(0,t)$, extended sample
+    caption: $\bar\pi_t$、$\bar u_t$ 和 $g_{\pi\pi}(0,t)$ 的后验中位数与逐点 90% 区间，扩展样本
     name: fig-csdv2-feature-uncertainty
 ---
 feature_draws = posterior_feature_draws(posterior, annual)
@@ -759,7 +759,7 @@ pd.Series({
 ---
 mystnb:
   figure:
-    caption: Normalized inflation spectrum $g_{\pi\pi}(\omega,t)$, extended sample
+    caption: 通货膨胀的归一化谱 $g_{\pi\pi}(\omega,t)$，扩展样本
     name: fig-csdv2-spectrum
 ---
 θ_mean = posterior['θ'].mean(axis=0)

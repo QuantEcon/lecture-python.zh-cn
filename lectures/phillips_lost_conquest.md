@@ -710,7 +710,7 @@ x_real_time = real_time_gap(data.loc['2019':].index)
 ---
 mystnb:
   figure:
-    caption: The output gap in real time and in today's data
+    caption: 实时数据与当今数据中的产出缺口
     name: fig-lc-realtime-gap
 ---
 x_now = data['x'][x_real_time.index]
@@ -740,7 +740,7 @@ print(f"real-time gap below today's gap in {below.sum()} of {len(below)} "
 ---
 mystnb:
   figure:
-    caption: Recommended rates with the revised and the real-time output gap
+    caption: 分别使用修订后产出缺口与实时产出缺口得到的建议利率
     name: fig-lc-realtime-rate
 ---
 data_rt = data.copy()
@@ -877,7 +877,7 @@ print(f"largest relative difference, closed form vs Riccati: {gap_cf:.1e}")
 ---
 mystnb:
   figure:
-    caption: The inflation coefficient of the simplified Phelps rule
+    caption: 简化的费尔普斯规则中的通货膨胀系数
     name: fig-lc-appendix-a
 ---
 ρ_grid = np.linspace(0, 0.999, 200)
@@ -1061,7 +1061,7 @@ print("one stable root for every φ > 1 tried:", determinate)
 ---
 mystnb:
   figure:
-    caption: What the Fed's regression measures under different policy rules
+    caption: 在不同政策规则下，美联储的回归所测度的内容
     name: fig-lc-measured-beliefs
 ---
 fig, axes = plt.subplots(1, 2, figsize=(11, 4))
@@ -1120,7 +1120,7 @@ $$
 ---
 mystnb:
   figure:
-    caption: The map from past policy to the policy the Phelps problem recommends
+    caption: 从过去的政策到费尔普斯问题所建议政策的映射
     name: fig-lc-t-map
 ---
 def T(φ, **nature):

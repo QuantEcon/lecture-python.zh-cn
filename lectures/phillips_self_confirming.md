@@ -290,7 +290,7 @@ print(f"  γ_1 = {γ1_K:.1f},  γ_(-1) = {γ0_K:.1f},  mean inflation = {y_K:.1f
 ---
 mystnb:
   figure:
-    caption: The two self-confirming Phillips curves, one for each direction of fit
+    caption: 两条自我确认的菲利普斯曲线，每种拟合方向各一条
     name: fig-sce-two-curves
 ---
 fig, ax = plt.subplots(figsize=(7, 6))
