@@ -320,7 +320,7 @@ $$
 
 通过迭代方程 {eq}`eq_recur1` 可以推导出公式 {eq}`eq_Bayeslaw1033`。
 
-用对数比率（log odds）表示，递归式 {eq}`eq_recur1` 为
+用对数几率（log odds）表示，递归式 {eq}`eq_recur1` 为
 
 ```{math}
 :label: eq_logodds
@@ -334,11 +334,11 @@ $$
 \log \frac{\pi_{t}}{1 - \pi_{t}} = \log \frac{\pi_{-1}}{1 - \pi_{-1}} + \log L(w^t) .
 $$
 
-我们的代码对对数比率进行迭代。
+我们的代码对对数几率进行迭代。
 
 直接对 {eq}`eq_recur1` 本身进行迭代会积累舍入误差，一旦 $\pi_t$ 接近 $1$ 或 $0$，就会使其略微超过 $1$ 或低于 $0$。
 
-下面我们定义一个Python函数，该函数根据递归式 {eq}`eq_logodds` 使用似然比$\ell$更新 $q = f$ 的对数比率
+下面我们定义一个Python函数，该函数根据递归式 {eq}`eq_logodds` 使用似然比$\ell$更新 $q = f$ 的对数几率
 
 ```{code-cell} ipython3
 @jit
@@ -739,7 +739,7 @@ $$
 
 练习 {ref}`likelihood_bayes_ex1` 要求你证明并验证这一点。
 
-以*固定*权重 $\alpha$ 进行逐期混合会得到不同的联合密度 $\prod_{s=0}^{t} h(w_s|\alpha)$；这正是 {doc}`mix_model` 中的时序方案。
+以*固定*权重 $\alpha$ 进行逐期混合会得到不同的联合密度 $\prod_{s=0}^{t} h(w_s|\alpha)$；这正是 {doc}`mix_model` 中的时序协议。
 
 我们将绘制大量样本路径。
 

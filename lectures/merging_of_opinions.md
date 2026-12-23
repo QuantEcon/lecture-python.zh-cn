@@ -284,7 +284,7 @@ $$
 由 $Z \in L^1(P)$ 得出）将其提升到
 $L^1(P)$ 收敛。
 
-列维上升定理确定该极限为 $\mathbb{E}_P[Z \,|\, \mathscr{F}_\infty]$，而由于 $\mathscr{F}_\infty = \mathscr{F}$，此极限即为 $Z$。$\square$
+列维向上定理确定该极限为 $\mathbb{E}_P[Z \,|\, \mathscr{F}_\infty]$，而由于 $\mathscr{F}_\infty = \mathscr{F}$，此极限即为 $Z$。$\square$
 ```
 
 从此以后，我们用 $Z_\infty$ 表示 $Z = dQ/dP$。
@@ -1634,15 +1634,15 @@ $$
 ```{exercise}
 :label: mo_ex_one_sided
 
-设智能体 1 的先验为 $\pi_1 = \mathrm{Unif}(0, \tfrac12)$，智能体 2 的先验为 $\pi_2 = \mathrm{Unif}(0, 1)$，并令 $P_i = \int_0^1 P_p\, \pi_i(p)\, dp$，如贝塔-伯努利小节所示。
+设主体 1 的先验为 $\pi_1 = \mathrm{Unif}(0, \tfrac12)$，主体 2 的先验为 $\pi_2 = \mathrm{Unif}(0, 1)$，并令 $P_i = \int_0^1 P_p\, \pi_i(p)\, dp$，如贝塔-伯努利小节所示。
 
 1. 证明 $P_1 \ll P_2$，但 $P_2 \ll P_1$ 不成立。
-2. 证明 $d_n = \Pr_2(p > \tfrac12 \,|\, x^n)$，即智能体 2 关于 $p > \tfrac12$ 的后验概率。
+2. 证明 $d_n = \Pr_2(p > \tfrac12 \,|\, x^n)$，即主体 2 关于 $p > \tfrac12$ 的后验概率。
 3. 从 $P_2$ 中抽取路径：从 $\pi_2$ 中抽取 $p$，然后抽取独立同分布的伯努利 $(p)$ 变量 $x_1, x_2, \ldots$。
    沿每条路径计算并绘制 $d_n$，验证在 $p < \tfrac12$ 的路径上 $d_n \to 0$，在 $p > \tfrac12$ 的路径上 $d_n \to 1$。
 4. 将第 3 部分的结果与布莱克韦尔-杜宾斯定理进行协调。
 
-*提示：* 对于第 2 部分，智能体 1 的后验是智能体 2 的后验在 $p < \tfrac12$ 条件下的结果。
+*提示：* 对于第 2 部分，主体 1 的后验是主体 2 的后验在 $p < \tfrac12$ 条件下的结果。
 ```
 
 ```{solution-start} mo_ex_one_sided
@@ -1661,9 +1661,9 @@ $\pi_1$ 的密度为 $2\cdot\mathbf{1}\{p < \tfrac12\} \leq 2\pi_2(p)$，因此�
 
 第 2 部分。
 
-智能体 2 在观察到 $x^n$ 后的后验为 $\mu_n = \mathrm{Beta}(k_n + 1, n - k_n + 1)$。
+主体 2 在观察到 $x^n$ 后的后验为 $\mu_n = \mathrm{Beta}(k_n + 1, n - k_n + 1)$。
 
-智能体 1 的后验密度正比于 $p^{k_n}(1-p)^{n-k_n}\mathbf{1}\{p < \tfrac12\}$，因此它等于 $\mu_n(\,\cdot\,|\,A)$，其中 $A = (0, \tfrac12)$。
+主体 1 的后验密度正比于 $p^{k_n}(1-p)^{n-k_n}\mathbf{1}\{p < \tfrac12\}$，因此它等于 $\mu_n(\,\cdot\,|\,A)$，其中 $A = (0, \tfrac12)$。
 
 对于概率测度 $\mu$、满足 $\mu(A) > 0$ 的事件 $A$，以及任意事件 $B$，
 
@@ -1675,7 +1675,7 @@ $$
 
 因此 $\|\mu(\,\cdot\,|\,A) - \mu\|_{\mathrm{TV}} = \mu(A^c)$。
 
-贝塔-伯努利小节中的论证将 $d_n$ 等同于两个智能体后验之间的全变差距离，因此
+贝塔-伯努利小节中的论证将 $d_n$ 等同于两个主体后验之间的全变差距离，因此
 
 $$
 d_n = \mu_n\bigl((\tfrac12, 1)\bigr) = 1 - F_{\mathrm{Beta}(k_n+1,\, n-k_n+1)}(\tfrac12)。
@@ -1683,7 +1683,7 @@ $$
 
 由于 $\bar p = p$ 在 $P_2$ 下几乎必然成立，故 $d_n = P_2(\bar p > \tfrac12 \,|\, \mathscr{F}_n)$。
 
-因此 $\{d_n\}$ 是一个 $P_2$-鞅，由列维上升定理可得 $d_n \to \mathbf{1}\{\bar p > \tfrac12\}$（$P_2$ 几乎必然成立）。
+因此 $\{d_n\}$ 是一个 $P_2$-鞅，由列维向上定理可得 $d_n \to \mathbf{1}\{\bar p > \tfrac12\}$（$P_2$ 几乎必然成立）。
 
 第 3 部分。
 
@@ -1729,7 +1729,7 @@ print(f"largest |d_n - 1{{p > 1/2}}| at n = {n_steps_ex}: {err.max():.4f}, "
 
 该定理对 $\{\bar p > \tfrac12\}$ 不作说明，该事件在 $P_2$ 下的概率为 $\tfrac12$，在 $P_1$ 下的概率为零。
 
-在该事件上 $d_n \to 1$：智能体 1 的先验排除了 $p > \tfrac12$ 的可能性，因此无论观察到何种数据，都不会使智能体 1 的后验质量移到 $p > \tfrac12$ 的区域。
+在该事件上 $d_n \to 1$：主体 1 的先验排除了 $p > \tfrac12$ 的可能性，因此无论观察到何种数据，都不会使主体 1 的后验质量移到 $p > \tfrac12$ 的区域。
 
 ```{solution-end}
 ```
@@ -1742,7 +1742,7 @@ print(f"largest |d_n - 1{{p > 1/2}}| at n = {n_steps_ex}: {err.max():.4f}, "
 1. 证明 $d_n = 2\Phi(\sigma_n/2) - 1$，当 $\sigma_n = \infty$ 时 $d_n = 1$。
 2. 对于 $\mu_m = c/m$，证明在 $n$ 较大时 $d_n \approx c/\sqrt{2\pi n}$。
    在 $n = 100$、$c = 2$ 时比较精确值与近似值。
-3. 对于 $\mu_m = c/\sqrt{m}$，证明对每个 $n$ 都有 $d_n = 1$，而两个智能体一步预测之间的距离 $\|\mathcal{N}(0,1) - \mathcal{N}(\mu_{n+1}, 1)\|_{\mathrm{TV}}$ 收敛于零。
+3. 对于 $\mu_m = c/\sqrt{m}$，证明对每个 $n$ 都有 $d_n = 1$，而两个主体一步预测之间的距离 $\|\mathcal{N}(0,1) - \mathcal{N}(\mu_{n+1}, 1)\|_{\mathrm{TV}}$ 收敛于零。
 
 {cite:t}`KalaiLehrer1994Merging` 将每个固定有限视界上预测的收敛称为**弱融合**，而将 $d_n$ 的收敛称为**强融合**。
 
@@ -1796,9 +1796,9 @@ $$
 
 一步预测距离为 $2\Phi(c/(2\sqrt{n+1})) - 1 \to 0$。
 
-对任意固定的 $k$，两个智能体对 $(x_{n+1}, \ldots, x_{n+k})$ 预测之间的距离为 $2\Phi\bigl(\tfrac12 (\sum_{m=n+1}^{n+k} c^2/m)^{1/2}\bigr) - 1 \leq 2\Phi\bigl(c\sqrt{k}/(2\sqrt{n+1})\bigr) - 1 \to 0$。
+对任意固定的 $k$，两个主体对 $(x_{n+1}, \ldots, x_{n+k})$ 预测之间的距离为 $2\Phi\bigl(\tfrac12 (\sum_{m=n+1}^{n+k} c^2/m)^{1/2}\bigr) - 1 \leq 2\Phi\bigl(c\sqrt{k}/(2\sqrt{n+1})\bigr) - 1 \to 0$。
 
-智能体对任意固定数量的未来观测值的预测会融合，但它们对整个未来的预测永远不会融合。
+主体对任意固定数量的未来观测值的预测会融合，但它们对整个未来的预测永远不会融合。
 
 ```{code-cell} ipython3
 c = 2.0

@@ -23,7 +23,7 @@ translation:
     Hypothesis testing and classification: 假设检验和分类
     Hypothesis testing and classification::Model selection mistake probability: 模型选择错误概率
     Hypothesis testing and classification::Classification: 分类
-    Hypothesis testing and classification::Error probability and divergence measures: 误差概率和散度度量
+    Hypothesis testing and classification::Error probability and divergence measures: 错误概率和散度度量
     Markov chains: 马尔可夫链
     Markov chains::KL divergence rate: KL散度率
     Markov chains::Simulations: 模拟
@@ -1213,16 +1213,16 @@ compare_protocols(result_p1, result_p2)
 
 从上图可以看出：
 
-- 对于两种时序协议，误差概率都从相同的水平开始，只是受到一些随机性的影响。
+- 对于两种时序协议，错误概率都从相同的水平开始，只是受到一些随机性的影响。
 
-- 对于时序协议1，随着样本量的增加，误差概率会降低，因为我们只做**一个**决定 -- 即选择是$f$还是$g$支配**所有**个体。更多的数据提供了更好的证据。
+- 对于时序协议1，随着样本量的增加，错误概率会降低，因为我们只做**一个**决定 -- 即选择是$f$还是$g$支配**所有**个体。更多的数据提供了更好的证据。
 
-- 对于时序协议2，误差概率保持不变，因为我们在做**多个**决定 -- 对每个观测都要做一个分类决定。
+- 对于时序协议2，错误概率保持不变，因为我们在做**多个**决定 -- 对每个观测都要做一个分类决定。
 
-**注意**：思考一下大数定律是如何应用于计算模型选择问题和分类问题的误差概率的。
+**注意**：思考一下大数定律是如何应用于计算模型选择问题和分类问题的错误概率的。
 
 (lrp_chernoff)=
-### 误差概率和散度度量
+### 错误概率和散度度量
 
 一个合理的猜测是，似然比区分分布$f$和$g$的能力取决于它们有多"不同"。
 
@@ -1328,7 +1328,7 @@ plt.show()
 
 模拟的错误概率低于 $\frac{1}{2} e^{-C(f,g)T}$，这符合 {eq}`eq:chernoff_bound` 的要求。
 
-它的负对数除以 $T$ 会缓慢地趋近于 $C(f,g)$。
+它的负对数除以 $T$ 会缓慢地下降并趋近于 $C(f,g)$。
 
 在 {doc}`divergence_measures` 中，我们还研究了**Jensen-Shannon散度**作为分布之间的对称距离度量。
 
@@ -1484,14 +1484,14 @@ cor_data =  {
 
 现在让我们来可视化这些相关性。
 
-左边的图绘制了对数误差概率与 $-C(f,g)T$ 的关系，并附有Chernoff界 $\log \frac{1}{2} - C(f,g)T$。
+左边的图绘制了对数错误概率与 $-C(f,g)T$ 的关系，并附有Chernoff界 $\log \frac{1}{2} - C(f,g)T$。
 
 ```{code-cell} ipython3
 :tags: [hide-input]
 
 def plot_error_divergence(data):
     """
-    绘制误差概率和散度测量之间的相关性。
+    绘制错误概率和散度测量之间的相关性。
     """
     T = data['T']
     log_error = np.log(data['error_prob'])
@@ -1505,7 +1505,7 @@ def plot_error_divergence(data):
     def plot_correlation(ax, x_vals, x_label, color):
         ax.scatter(x_vals, log_error, alpha=0.7, s=60, color=color)
         ax.set_xlabel(x_label)
-        ax.set_ylabel(f'T={T}时的对数误差概率')
+        ax.set_ylabel(f'T={T}时的对数错误概率')
         
         # 计算相关性和线性趋势线
         corr = np.corrcoef(x_vals, log_error)[0, 1]
@@ -1513,7 +1513,7 @@ def plot_error_divergence(data):
         x_trend = np.linspace(x_vals.min(), x_vals.max(), 100)
         ax.plot(x_trend, np.poly1d(z)(x_trend), 
                 "r--", alpha=0.8, linewidth=2, label='线性拟合')
-        ax.set_title(f'对数误差概率与{x_label}的关系\n'
+        ax.set_title(f'对数错误概率与{x_label}的关系\n'
                      f'相关性 = {corr:.3f}')
     
     # 绘制两个相关性图
@@ -2056,7 +2056,7 @@ plt.show()
 
    在$G_a < 2$且$G_b < 2$时成立，否则$E\left[\ell(w_t) \mid q = f\right] = +\infty$。
 2. 对于$g = \text{Beta}(1.5, 1.2)$和讲座中的$g = \text{Beta}(3, 1.2)$，计算$E\left[\ell(w_t) \mid q = f\right]$。
-3. 对于每个$g$，从$f$中抽取$w_1, w_2, \ldots, w_N$，并绘制滚动样本均值$\frac{1}{n} \sum_{i=1}^n \ell(w_i)$随$n$变化的图形。解释两幅图之间的差异。
+3. 对于每个$g$，从$f$中抽取$w_1, w_2, \ldots, w_N$，并绘制累计样本均值$\frac{1}{n} \sum_{i=1}^n \ell(w_i)$随$n$变化的图形。解释两幅图之间的差异。
 ```
 
 ```{solution-start} lr_ex_lmean
@@ -2097,7 +2097,7 @@ for ax, (g_a, g_b) in zip(axes, [(1.5, 1.2), (3, 1.2)]):
     w = rng.uniform(size=N)
     ℓ = np.exp(-log_beta_pdf(w, g_a, g_b))
     ax.plot(n_grid, np.cumsum(ℓ) / n_grid, lw=1.5, 
-            label='滚动样本均值')
+            label='累计样本均值')
     mean = mean_ell_under_f(g_a, g_b)
     if np.isfinite(mean):
         ax.axhline(mean, color='k', ls='--', label=r'$E[\ell \mid q=f]$')
@@ -2110,11 +2110,11 @@ plt.tight_layout()
 plt.show()
 ```
 
-对于$g = \text{Beta}(1.5, 1.2)$，$\ell$在$f$下的均值是有限的，强大数定律使滚动均值趋向$1.2112$。
+对于$g = \text{Beta}(1.5, 1.2)$，$\ell$在$f$下的均值是有限的，强大数定律使累计均值趋向$1.2112$。
 
 对于$g = \text{Beta}(3, 1.2)$，该均值是无限的。
 
-在$w = 0$附近出现的罕见抽样会产生极大的$\ell = 1/g$值，使滚动均值不断向上跳跃而无法稳定下来。
+在$w = 0$附近出现的罕见抽样会产生极大的$\ell = 1/g$值，使累计均值不断向上跳跃而无法稳定下来。
 
 正因如此，我们在{ref}`自然从f中抽取数据的那一节 <nature_likeli_f>`中绘制了$\log L_t$。
 

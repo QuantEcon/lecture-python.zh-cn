@@ -147,11 +147,11 @@ D_{KL}(f \parallel g) &= \sum_{i} f_i \log\left[\frac{f_i}{g_i}\right] \\
 &= H(f,g) - H(f)
 \end{align}
 
-记住$H(f)$是从$f$中抽取$x$时的预期惊异度。
+记住$H(f)$是从$f$中抽取$x$时的预期惊奇度。
 
-交叉熵 $H(f,g) = \sum_i f_i \log(1/g_i)$ 是当$x$从$f$中抽取，但用$g$来计算惊异度时的预期惊异度。
+交叉熵 $H(f,g) = \sum_i f_i \log(1/g_i)$ 是当$x$从$f$中抽取，但用$g$来计算惊奇度时的预期惊奇度。
 
-那么上述等式告诉我们，KL散度是当预期$x$是从$g$中抽取而实际上是从$f$中抽取时产生的预期"额外惊异度"。
+那么上述等式告诉我们，KL散度是当预期$x$是从$g$中抽取而实际上是从$f$中抽取时产生的预期"额外惊奇度"。
 
 ## 两个Beta分布：运行示例
 
@@ -215,7 +215,7 @@ $$
 D_{KL}(f\|g) = KL(f, g) = \int f(x) \log \frac{f(x)}{g(x)} \, dx.
 $$
 
-我们可以将$D_{KL}(f\|g)$解释为当数据由$f$生成而我们使用$g$时产生的预期超额对数损失（预期超额意外性）。
+我们可以将$D_{KL}(f\|g)$解释为当数据由$f$生成而我们使用$g$时产生的预期超额对数损失（预期超额惊奇度）。
 
 除非$f$关于$g$绝对连续（$f \ll g$），也就是说除非在$f(x) > 0$的地方都有$g(x) > 0$，否则$D_{KL}(f\|g) = +\infty$。
 
@@ -377,9 +377,9 @@ $$
 - 当 $\phi=1/2$ 时，它变成 **Bhattacharyya 系数** $\int \sqrt{f g}$。
 - 在具有 $T$ 个独立同分布观测、且对 $f$ 和 $g$ 的先验概率相等的二元假设检验中，可达到的最小错误概率 $P_e(T)$ 以指数速率 $C(f,g)$ 衰减：$-\frac{1}{T} \log P_e(T) \rightarrow C(f,g)$。
 
-{doc}`merging_of_opinions` 将 Bhattacharyya 系数称为 Hellinger 亲和度。
+{doc}`merging_of_opinions` 将 Bhattacharyya 系数称为海林格亲和度。
 
-该讲座中的 Kakutani 定理表明，当 $\int \sqrt{fg} < 1$ 时，从 $f$ 和从 $g$ 中抽取的无限独立同分布序列的分布是相互奇异的。
+该讲座中的 角谷定理表明，当 $\int \sqrt{fg} < 1$ 时，从 $f$ 和从 $g$ 中抽取的无限独立同分布序列的分布是相互奇异的。
 
 我们将在 {doc}`likelihood_ratio_process` 讲座中看到第三点的一个例子，
 我们将在模型选择的背景下研究 Chernoff 熵。
@@ -472,7 +472,7 @@ def log_chernoff_coef_beta(ϕ, a1, b1, a2, b2):
             - ϕ * betaln(a1, b1) - (1 - ϕ) * betaln(a2, b2))
 
 def chernoff_beta(a1, b1, a2, b2):
-    """计算两个Beta密度的切尔诺夫熵及使其最小化的 ϕ。"""
+    """计算两个Beta密度的切尔诺夫熵及使 ρ(ϕ) 最小的 ϕ。"""
     res = minimize_scalar(log_chernoff_coef_beta, bounds=(0, 1),
                           args=(a1, b1, a2, b2), method='bounded')
     return -res.fun, res.x
@@ -538,7 +538,7 @@ JS散度和切尔诺夫熵对这十四对分布的排序相同。
 
 两个KL散度对它们的排序则有所不同。
 
-对于 $g = $ Beta$(0.1, 0.2)$，$KL(g, f)$ 在表中是迄今为止最大的，因为 $g$ 的大部分质量集中在端点附近，而在那里 $g$ 远大于 $f = 1$。
+对于 $g = $ Beta$(0.1, 0.2)$，$KL(g, f)$ 在表中是最大的，且远超其他各对，因为 $g$ 的大部分质量集中在端点附近，而在那里 $g$ 远大于 $f = 1$。
 
 对于 $g = $ Beta$(4, 1)$ 和 Beta$(5, 1)$，$KL(f, g)$ 超过了其在 Beta$(0.1, 0.2)$ 情形下的值，因为这些 $g$ 在 $0$ 处趋于零，而 $f = 1$。
 
@@ -673,7 +673,7 @@ $$
 
 最大似然法是对 $\theta$ 最小化 $D_{KL}(p_0 \| p_\theta)$ 的样本类比。
 
-如果对于某个 $\theta_0$ 有 $p_0 = p_{\theta_0}$，则吉布斯不等式意味着 $\theta_0$ 使 $D_{KL}(p_0 \| p_\theta)$ 最小化。
+如果对于某个 $\theta_0$ 有 $p_0 = p_{\theta_0}$，则Gibbs不等式意味着 $\theta_0$ 使 $D_{KL}(p_0 \| p_\theta)$ 最小化。
 
 如果该分布族中没有任何成员等于 $p_0$，那么在正则条件下，最大似然估计量会收敛到**伪真值**
 
@@ -707,7 +707,7 @@ $$
 
 - {doc}`imp_sample` 使用了 $\chi^2$ 散度 $\chi^2(f\|q) = \int (f - q)^2 / q \, dx = \int f^2/q \, dx - 1$，该值等于重要性权重 $f/q$ 在 $q$ 下的方差。
 
-- {doc}`merging_of_opinions` 使用了巴塔查里亚系数（又称海林格亲和度）来判断两个贝叶斯主体的观点何时会融合。
+- {doc}`merging_of_opinions` 使用了Bhattacharyya 系数（在该讲座中称为海林格亲和度）来判断两个贝叶斯主体的观点何时会融合。
 
 ## 练习
 

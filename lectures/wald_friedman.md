@@ -10,7 +10,7 @@ kernelspec:
   language: python
   name: python3
 translation:
-  title: 让弥尔顿·弗里德曼困惑的问题
+  title: 让米尔顿·弗里德曼困惑的问题
   headings:
     Overview: 概述
     Source of the Problem: 问题的来源
@@ -33,7 +33,7 @@ translation:
 </div>
 ```
 
-# {index}`让弥尔顿·弗里德曼困惑的问题 <single: A Problem that Stumped Milton Friedman>`
+# {index}`让米尔顿·弗里德曼困惑的问题 <single: A Problem that Stumped Milton Friedman>`
 
 (而亚伯拉罕·瓦尔德通过发明序贯分析解决了这个问题)
 
@@ -46,7 +46,7 @@ translation:
 
 ## 概述
 
-这是关于一个统计决策问题的三个讲座中的第一个。这个问题是二战期间，当弥尔顿·弗里德曼和W·艾伦·沃利斯在哥伦比亚大学的美国政府统计研究组担任分析师时，一位美国海军上校向他们提出的。
+这是关于一个统计决策问题的三个讲座中的第一个。这个问题是二战期间，当米尔顿·弗里德曼和W·艾伦·沃利斯在哥伦比亚大学的美国政府统计研究组担任分析师时，一位美国海军上校向他们提出的。
 
 这个问题促使亚伯拉罕·瓦尔德 {cite}`Wald47` 提出了**序贯分析**，这是一种与动态规划密切相关的统计决策问题处理方法。
 
@@ -1486,7 +1486,7 @@ rng = np.random.default_rng(1234)
 M, n_max = 100_000, 40
 
 def llr_partial_sums(a, b):
-    """S_n = sum of log(f_1/f_0)的路径，n = 1, ..., n_max。"""
+    """S_n = log(f_1/f_0)之和的路径，n = 1, ..., n_max。"""
     z = rng.beta(a, b, size=(M, n_max))
     return np.cumsum(np.log(z / (1 - z)), axis=1)
 
@@ -1530,7 +1530,7 @@ Wald和Wolfowitz的定理表明，在错误概率不超过$\hat \alpha$和$\hat 
 Wald的近似{eq}`eq:ASN`忽略了超调量，也忽略了$N \geq 1$这一事实。
 
 1. 修改`sprt_single_run`，使其同时返回$\log L_N$。
-2. 对于`generate_β_pairs`生成的每隔五个贝塔分布参数对，在$f_0$下模拟50000次重复，在$f_1$下也模拟50000次重复，并估计$E_0[N]$、$E_1[N]$、$E_0[\log L_N]$和$E_1[\log L_N]$。
+2. 对于`generate_β_pairs`生成的贝塔分布参数对，每五个取一个，在$f_0$下模拟50000次重复，在$f_1$下也模拟50000次重复，并估计$E_0[N]$、$E_1[N]$、$E_0[\log L_N]$和$E_1[\log L_N]$。
 3. 验证Wald等式{eq}`eq:Wald_identity`。
 4. 绘制模拟得到的$E_0[N]$和$E_1[N]$与Wald近似{eq}`eq:ASN`之比随$KL(f_0, f_1)$变化的图形，并解释其中的规律。
 ```

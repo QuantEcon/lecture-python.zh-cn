@@ -213,7 +213,7 @@ $$
 = \frac{(\mu_H - \mu_L)\,\Delta X - \tfrac12 n \Delta (\mu_H^2 - \mu_L^2)}{\sigma^2} .
 $$ (eq:md_loglr)
 
-信念随后遵循贝叶斯法则的对数比形式，与 {doc}`likelihood_bayes` 中完全相同，
+信念随后遵循贝叶斯法则的对数几率形式，与 {doc}`likelihood_bayes` 中完全相同，
 
 $$
 \log\frac{\alpha_{t+\Delta}}{1 - \alpha_{t+\Delta}}
@@ -600,7 +600,7 @@ d\alpha = \frac{n(\alpha)(\mu_H - \mu_L)^2 \alpha (1-\alpha)^2}{\sigma^2}\, dt
 + \frac{(\mu_H - \mu_L)\alpha(1-\alpha)\sqrt{n(\alpha)}}{\sigma}\, dB .
 $$ (eq:md_conditional)
 
-等价地，对数比率 $\log(\alpha/(1-\alpha))$ 以速率 $n(\alpha)(\mu_H - \mu_L)^2/(2\sigma^2)$ 向上漂移。
+等价地，对数几率 $\log(\alpha/(1-\alpha))$ 以速率 $n(\alpha)(\mu_H - \mu_L)^2/(2\sigma^2)$ 向上漂移。
 
 因子 $(\mu_H - \mu_L)^2/(2\sigma^2)$ 是在 $\mu_H$ 与 $\mu_L$ 下信号分布之间单位时间的 Kullback–Leibler 散度（参见 {ref}`rel_entropy`），而 $n(\alpha)$ 则根据实验规模对其进行缩放；{ref}`md_ex5` 推导了这一漂移，并用它来界定学习所需的期望时间。
 
@@ -779,7 +779,7 @@ for name, x0, xT, pred in rows:
 
 在这里，没有人为信息定价，而有趣的经济学源自这样一个事实：只有一家企业的销售能够产生信息。
 
-两者都建立在 {doc}`blackwell_kihlstrom` 提出的同一基础之上：信息量更大的实验会以凸序扩散后验信念，而价值函数在信念上是凸的决策者会从这种扩散中获益。
+两者都建立在 {doc}`blackwell_kihlstrom` 提出的同一基础之上：信息量更大的实验会使后验信念在凸序意义下展开，而价值函数在信念上是凸的决策者会从这种展开中获益。
 
 单个决策者的价值函数总是在信念上是凸的，但博弈中的均衡价值函数未必如此。
 
