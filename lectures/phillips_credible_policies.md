@@ -77,7 +77,7 @@ translation:
 
 这对整个系列讲座的论证都很重要。
 
-{doc}`phillips_two_stories` 反对*自然率理论胜利*这一说法的部分理由，正是建立在这一弱点之上：一个具有如此多均衡的理论几乎不能做出任何预测，因此依赖于政策制定者已经学到了正确均衡的故事，实际上是在为理论本身无法完成的工作做辩护。
+{doc}`phillips_two_stories` 反对*自然率理论胜利*这一说法的部分理由，正是建立在这一弱点之上：一个具有如此多均衡的理论几乎不能做出任何预测，因此依赖于政策制定者已经学到了正确均衡的故事，实际上是在承担理论本身无法替它完成的工作。
 
 ### 我们要构建什么
 
@@ -1067,7 +1067,7 @@ print(f"Abreu stick-and-carrot at δ = 0.2: {abreu_value(m._replace(δ=0.2)):.4f
 
 首先是公众采用适应性预测，这正是接下来的 {doc}`phillips_adaptive`。
 
-然后是在 {doc}`phillips_misspecified` 和 {doc}`phillips_self_confirming` 中，双方都用设定有误的模型去拟合由自身信念所生成的数据；在后者的自我实现均衡中，设定有误的一方正是政府。
+然后是在 {doc}`phillips_misspecified` 和 {doc}`phillips_self_confirming` 中，代理人用设定有误的模型去拟合由自身信念所生成的数据；在后者的自我确认均衡中，设定有误的一方正是政府。
 
 最后，从 {doc}`phillips_learning` 开始，政府实时重新估计其模型。
 
@@ -1457,7 +1457,7 @@ $V \subseteq \mathcal{T}(W_0) \subseteq W_0$。
 :class: dropdown
 ```
 
-**1.** 当延续值只有单一取值 $w$ 时，奖励和惩罚重合，$w_1 = w_2 = w$，因此可行性要求
+**1.** 当延续值只有单一取值 $w$ 时，奖励和惩罚重合，$w_1 = w_2 = w$，因此可容许性要求
 $(1-\delta) r(y, y) \geq (1-\delta) r(y, B(y))$。
 
 根据 {eq}`cp_gap`，只有 $y = y^N$ 满足条件，并生成唯一的值
