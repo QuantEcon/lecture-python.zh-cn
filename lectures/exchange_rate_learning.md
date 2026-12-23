@@ -1158,6 +1158,12 @@ print("sample autocorrelation of the GA log e at lags 1, 5, 10, 25:   ",
 以下是第1部分。
 
 ```{code-cell} ipython3
+---
+mystnb:
+  figure:
+    caption: "阿里福维奇参数下的牛顿-拉夫森学习"
+    name: fig-xr-ex4
+---
 ea, sa, la = newton_learning(arifovic, [6.0, 4.0], [0.45, 0.55], T=3000)
 eb, sb, lb = newton_learning(arifovic, [6.0, 4.0], [0.45, 0.55], T=3000, κ=2.0)
 
@@ -1281,6 +1287,12 @@ print(f"largest |Δ log e| over the last 500 periods: "
 以下是第1和第2部分。
 
 ```{code-cell} ipython3
+---
+mystnb:
+  figure:
+    caption: "从相同初始条件出发的极限汇率"
+    name: fig-xr-ex5
+---
 T, σ = 600, 1.0
 e_det = newton_learning(kw, [3.0, 2.2], [0.30, 0.50], T=T)[0][-1]
 
