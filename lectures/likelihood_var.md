@@ -336,7 +336,7 @@ for i in range(min(20, N_paths)):
 
 ax.axhline(y=0, color='gray', linestyle='--', alpha=0.5)
 ax.set_ylabel(r'$\log L_t$')
-ax.set_title('对数似然比过程(本质 = f)')
+ax.set_title('对数似然比过程(自然 = f)')
 
 plt.tight_layout()
 plt.show()

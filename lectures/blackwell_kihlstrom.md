@@ -35,7 +35,7 @@ translation:
     The Data Processing Inequality and Coarse-Graining: 数据处理不等式与粗粒化
     The Data Processing Inequality and Coarse-Graining::The DPI for f-divergences: f-散度的 DPI
     The Data Processing Inequality and Coarse-Graining::Connection to Blackwell's sufficiency condition: 与布莱克韦尔充分性条件的联系
-    'The Data Processing Inequality and Coarse-Graining::Information geometry: Chentsov''s theorem': 信息几何：陈氏定理
+    'The Data Processing Inequality and Coarse-Graining::Information geometry: Chentsov''s theorem': 信息几何：Chentsov 定理
     The Data Processing Inequality and Coarse-Graining::The information bottleneck in machine learning: 机器学习中的信息瓶颈
     The Data Processing Inequality and Coarse-Graining::Summary of the DPI–Blackwell correspondence: DPI-布莱克韦尔对应的小结
     Relation to Bayesian likelihood-ratio learning: 与贝叶斯似然比学习的关系
@@ -1263,11 +1263,11 @@ $$
 
 一旦充分性成立，则对每个凸函数 $f$ 等式都成立 {cite}`liese2012` 。
 
-### 信息几何：陈氏定理
+### 信息几何：Chentsov 定理
 
 DPI 有一个无穷小的、微分几何的伴侣。
 
-**陈氏定理**  {cite}`chentsov1981` 断言， **Fisher 信息度量** 至多相差一个常数因子，是概率单纯形上在马尔可夫嵌入（由充分统计量诱导的变换）下不变的 *唯一* 黎曼度量。
+**Chentsov 定理**  {cite}`chentsov1981` 断言， **Fisher 信息度量** 至多相差一个常数因子，是概率单纯形上在马尔可夫嵌入（由充分统计量诱导的变换）下不变的 *唯一* 黎曼度量。
 
 Fisher 信息矩阵 $I_F(\theta)$ 还在每个马尔可夫核下收缩：
 
@@ -1338,7 +1338,7 @@ DPI 反过来说的是同一件事：混淆（降低 $\theta$ ）只会收缩这
 | 德格鲁特价值 $I(\mu; U_H)$ | 互信息 $I(\tilde{x}_\mu;\, \tilde{s})$ （香农 DPI） |
 | $\mu$ 与 $\nu$ 下的后验展开 | $\mu$ 下各行之间的 $D_f$ 更大 |
 | 两状态下的布莱克韦尔定理 | 对所有 $f$ 的 $D_f$ 占优 $\Leftrightarrow$ 单个马尔可夫核见证占优 |
-| 陈氏唯一性定理 | Fisher 信息是在马尔可夫嵌入（充分统计量）下唯一不变的度量；它也在马尔可夫核下收缩 |
+| Chentsov 唯一性定理 | Fisher 信息是在马尔可夫嵌入（充分统计量）下唯一不变的度量；它也在马尔可夫核下收缩 |
 | 信息瓶颈 $I(T;Y) \leq I(X;Y)$ | 应用于马尔可夫链 $Y{-}X{-}T$ 的互信息 DPI |
 
 
@@ -1372,7 +1372,7 @@ $$
 
 它的鞅性质 $E[\pi_t] = \pi_0$ 正是上面为后验分布证明的均值保持结果。
 
-同样地， $\mu_t \geq \mu_s$ 意味着 $\pi_t$ 的分布是 $\pi_s$ 分布的一个均值保持展开，因此额外的数据会把信念推向离 $0$ 和 $1$ 更远的地方，同时在每个凹不确定性函数下降低期望不确定性。
+同样地， $\mu_t \geq \mu_s$ 意味着 $\pi_t$ 的分布是 $\pi_s$ 分布的一个均值保持展开，因此额外的数据会把信念进一步推向 $0$ 和 $1$，同时在每个凹不确定性函数下降低期望不确定性。
 
 ### 小结表
 

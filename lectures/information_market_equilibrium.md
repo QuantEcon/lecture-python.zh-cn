@@ -869,7 +869,7 @@ h_t = \frac{h_{t-1}\, g(p^t \mid \eta_1)}{h_{t-1}\, g(p^t \mid \eta_1)
       + (1-h_{t-1})\, g(p^t \mid \eta_2)}.
 $$
 
-我们考虑一个具有两个不同均值的正态分布的数值例子
+我们考虑一个数值例子，其中两个正态分布具有不同的均值
 
 ```{code-cell} ipython3
 def simulate_bayesian_learning(

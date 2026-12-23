@@ -120,7 +120,7 @@ from scipy.special import expit
 
 如果对于每个$n \geq 0$，$W_0, W_1, \ldots, W_n$的联合概率密度等于$W_0, W_1, \ldots, W_n$的边际密度的**乘积**，则称序列$W_0, W_1, \ldots$是**独立分布**的。
 
-如果序列$W_0, W_1, \ldots$是**独立同分布**的（IID），那么除了独立性之外，对于所有$t =0, 1, \ldots$，$W_t$的边际密度都相同。
+如果在此基础上，对于所有$t =0, 1, \ldots$，$W_t$的边际密度都相同，则称序列$W_0, W_1, \ldots$是**独立同分布**的（IID）。
 
 例如，设$p(W_0, W_1, \ldots, W_n)$为$W_0, W_1, \ldots, W_n$的**联合密度**，$p(W_t)$为每个$W_t$共同的**边际密度**。
 
@@ -539,7 +539,7 @@ def plot_densities(F_a=1, F_b=1, G_a=3, G_b=1.2):
     ax.legend(loc=4)
     ax.set(xlabel='$f(w), g(w)$', ylabel='$w$')
 
-    # 无论哪个密度函数被着色，落入各区域的概率
+    # 在被着色的密度函数下，落入各区域的概率
     area_lower = quad(f, 0, roots[0])[0]
     area_middle = quad(g, roots[0], roots[1])[0]
     area_upper = quad(f, roots[1], 1)[0]
