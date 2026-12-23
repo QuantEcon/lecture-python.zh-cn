@@ -98,7 +98,7 @@ from scipy.signal import lfilter
 
 {cite:t}`Phelps1967` 为一个自然率模型构建了一个控制问题。
 
-他放弃了公众的理性预期假设，但保留了政府的理性预期，并给公众分配了一个特定的机械式预测法则，而这个法则是政府已知的。
+他不再假定公众是理性的，但仍假定政府是理性的，并给公众分配了一个特定的机械式预测法则，而这个法则是政府已知的。
 
 公众使用米尔顿·弗里德曼和 {cite:t}`Cagan` 的适应性预期方案（关于凯根本人的用法，参见 {doc}`intro:cagan_adaptive`）：
 
@@ -310,7 +310,7 @@ y_\infty = \theta U^* \, \frac{1 - \delta}{1 - \delta\lambda} .
 
 将两者等同，即得到 {eq}`pa_yinf`。
 
-由于 $1 - \delta\lambda = (1 - \delta) + \delta(1 - \lambda)$，稳态通货膨胀是纳什速率 $\theta U^*$ 的一个比例 $(1 - \delta) / [(1 - \delta) + \delta(1 - \lambda)]$。
+由于 $1 - \delta\lambda = (1 - \delta) + \delta(1 - \lambda)$，稳态通货膨胀是纳什通货膨胀率 $\theta U^*$ 的一个比例 $(1 - \delta) / [(1 - \delta) + \delta(1 - \lambda)]$。
 
 只有当政府的不耐心程度 $1 - \delta$ 相对于公众的增益 $1 - \lambda$ 较小时，该比例才会接近拉姆齐值 $0$。
 
@@ -366,7 +366,7 @@ for δ in [0.96, 1.0]:
 ---
 mystnb:
   figure:
-    caption: 菲尔普斯问题在有贴现和无贴现情形下的最优反通货膨胀路径
+    caption: 费尔普斯问题在有贴现和无贴现情形下的最优反通货膨胀路径
     name: fig-adapt-disinflation
 ---
 T = 40
@@ -563,7 +563,7 @@ b_1 = \frac{\rho (1 + \lambda)}{1 + \lambda \rho} < 1 ,
 
 当 $\rho \to 1$ 时，该估计值趋近于一。
 
-根据 {cite:t}`Sargent1971` 和 {cite:t}`KingWatson1994` 的论证，这正是为何拒绝与不拒绝的模式，与通货膨胀率在 20 世纪 60 年代之后（而非之前）呈现单位根这一趋势相一致的原因：当 $y_t$ 存在单位根时，单位和限制条件 $b_1 = 1$ 与理性预期是*相容*的。
+根据 {cite:t}`Sargent1971` 和 {cite:t}`KingWatson1994` 的论证，这正是为何拒绝与不拒绝的模式，与通货膨胀率在 20 世纪 60 年代之后（而非之前）呈现单位根这一趋势相一致的原因：当 $y_t$ 存在单位根时，权重之和为一的限制条件 $b_1 = 1$ 与理性预期是*相容*的。
 
 {doc}`phillips_self_confirming` 中的自我确认均衡提供了另一个例证：在那里，理性预期和自然率假说都成立，而归纳假设不成立。
 

@@ -439,7 +439,7 @@ print(f"Keynesian, θ = 1:  eigenvalues {np.sort(eig).round(4)},"
 
 设政府的回归包含每个变量的一期滞后，因此 $X_{t-1} = \begin{bmatrix} U_{t-1} & y_{t-1} & 1 \end{bmatrix}^\top$，而 $\gamma = \begin{bmatrix} \gamma_1 & \gamma_{-1}^\top \end{bmatrix}^\top$ 包含四个元素。
 
-现在政府的规则 $h(\gamma)$ 来自一个真正动态的菲尔普斯问题。
+现在政府的规则 $h(\gamma)$ 来自一个真正动态的费尔普斯问题。
 
 当 $\rho_1 = \rho_2 = 0$ 时，总体回归仍然是精确的。
 
@@ -451,7 +451,7 @@ $$
 
 因此 $T_1(\gamma) = -\theta$，且 $T_{-1}(\gamma) = \theta h(\gamma)^\top + \begin{bmatrix} 0 & 0 & U^* \end{bmatrix}^\top$。
 
-我们用 {doc}`phillips_adaptive` 中通用的菲尔普斯求解器计算 $h(\gamma)$，此处再次给出以便本讲座可独立运行。
+我们用 {doc}`phillips_adaptive` 中通用的费尔普斯求解器计算 $h(\gamma)$，此处再次给出以便本讲座可独立运行。
 
 我们验证纳什信念 $\gamma_N = \begin{bmatrix} -\theta & 0 & 0 & (1 + \theta^2) U^* \end{bmatrix}^\top$ 是一个不动点，计算 $T - I$ 雅可比矩阵的特征值，并从随机初始信念出发运行松弛算法。
 
@@ -508,7 +508,7 @@ print(f"\nrelaxation from 10 random starts: largest distance of the limit from �
 
 从每个起点出发的松弛算法都收敛到纳什信念，滞后项的权重均为零。
 
-加入滞后项给了政府发现归纳假设的空间，但在自我确证均衡中，滞后权重为零，该假设始终处于未被激活的状态。
+加入滞后项给了政府发现归纳假设的空间，但在自我确认均衡中，滞后权重为零，该假设始终处于未被激活的状态。
 
 {doc}`phillips_learning` 在每个变量取两期滞后时得到了相同的一对特征值（{ref}`pl_eigen`）。
 
@@ -733,7 +733,7 @@ $C$ 和 $\nu$ 的值与 {cite:t}`Sargent1999` 第 7 章脚注 14 中给出的 $\
 
 ### $\rho$ 的作用
 
-以上所有数值都是在公众被感知的根 $\rho = 0.995$ 的条件下计算的。
+以上所有数值都是在公众感知的根 $\rho = 0.995$ 的条件下计算的。
 
 {ref}`pm_rho` 表明，在布雷模型中，均衡增益随着 $\rho \to 1$ 而消失。
 
@@ -850,13 +850,13 @@ print(f"one-step RMSE of the approximating model / true innovation s.d. = "
 
 但这种乐观是有条件的。
 
-良好的结果依赖于公众所感知的模型具有一个严格小于 1 的根 $\rho$；若其预测规则实际内含的是恰好的单位根，均衡增益为零，结果即为纳什结果。
+良好的结果依赖于公众所感知的模型具有一个严格小于 1 的根 $\rho$；若采用其预测规则所内含的精确单位根，均衡增益为零，结果即为纳什结果。
 
 这一示例所表明的是：公众模型中一个微小、难以察觉的误设，可能对结果产生巨大影响。
 
 本系列后续的讲座——{doc}`phillips_learning`、{doc}`phillips_escaping_nash` 和 {doc}`phillips_priors`——构建了这些模型的自适应实时版本，其中政府从最新数据中递归地估计其菲利普斯曲线。
 
-在那里，经典（纳什）自我确认均衡成为学习动态的吸引子。
+在那里，古典（纳什）自我确认均衡成为学习动态的吸引子。
 
 在常数增益下，政府会反复从该吸引子逃逸向拉姆齐，又被拉回，于是优于纳什的结果在逃逸期间重新出现。
 
@@ -1026,7 +1026,7 @@ for d in ['classical', 'keynesian']:
 
 E-稳定性是关于均衡附近小偏差的论断；逃逸属于大偏差，这在 {doc}`phillips_learning` 和 {doc}`phillips_escaping_nash` 中有详细研究。
 
-在递减增益下，最小二乘法仍会渐近地收敛到均衡，但较早开始的逃逸可能会持续很长时间，因为不断下降的增益也会减缓回归的速度（见 {ref}`pl_decreasing`）。
+在递减增益下，最小二乘法仍会渐近地收敛到均衡，但较早开始的逃逸可能会持续很长时间，因为不断下降的增益也会减缓返回均衡的速度（见 {ref}`pl_decreasing`）。
 
 ```{solution-end}
 ```
