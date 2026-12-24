@@ -709,6 +709,8 @@ $$
 
 - {doc}`merging_of_opinions` 使用了Bhattacharyya 系数（在该讲座中称为海林格亲和度）来判断两个贝叶斯主体的观点何时会融合。
 
+- {doc}`exponential_families` 和 {doc}`information_projections` 研究了 KL 散度的几何性质：指数族、最大熵以及分布向分布族上的投影，并将其应用于估计、鲁棒控制、矩阵平衡和切尔诺夫信息。
+
 ## 练习
 
 ```{exercise}
