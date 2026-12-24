@@ -915,6 +915,10 @@ print(f'gain from versioning                {100 * (rev_two / rev_post[k] - 1):.
 想要了解统计学背景的读者可以回到 {doc}`blackwell_kihlstrom`，了解经济性、充分性和不确定性降低标准之间的等价关系；可以参阅 {doc}`likelihood_bayes`，了解私人信号如何产生此处买方类型所依据的临时信念；还可以参阅
 {doc}`information_market_equilibrium`，了解当信息通过价格而非直接出售来传递时会发生什么。
 
+{doc}`information_transfer` 研究了一个相关但不涉及价格的筛选问题：规划者为一个掌握信息的代理人提供一份关于她自身行动的彩票菜单。
+
+{doc}`rational_inattention` 则从买方的角度出发，此时价格已经设定：决策者为每纳特互信息支付固定价格，并选择对隐藏状态测量的精确程度及方向。
+
 ## 练习
 
 ```{exercise-start}
