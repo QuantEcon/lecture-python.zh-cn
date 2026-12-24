@@ -55,7 +55,7 @@ translation:
 
 - 不完全市场的竞争均衡决定价格和数量
 - 如 {cite}`auerbach1987dynamic` 所述，个体存活多个时期
-- 如 {cite}`Aiyagari1994` 所述，个体受到无法完全投保的特殊劳动生产率冲击
+- 如 {cite}`Aiyagari1994` 所述，个体受到无法完全投保的特异性劳动生产率冲击
 - 如 {cite}`auerbach1987dynamic` 第2章和 {doc}`Transitions in an Overlapping Generations Model<ak2>` 所述，政府财政政策工具包括税率、债务和转移支付
 - 在其他均衡要素中，竞争均衡决定了异质性个体消费、劳动收入和储蓄的横截面密度序列
 
