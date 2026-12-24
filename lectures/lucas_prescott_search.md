@@ -586,7 +586,7 @@ except NotBracketed as err:
 ---
 mystnb:
   figure:
-    caption: The market for workers, and unemployment along the demand curve
+    caption: 工人市场，以及沿需求曲线的失业
     name: fig-lps-equilibrium
 ---
 grid = np.linspace(0.6, 15.0, 45)
@@ -691,7 +691,7 @@ paths = {γ: learn_λ(model, μ, γ) for γ in (0.01, 0.05, 0.12)}
 ---
 mystnb:
   figure:
-    caption: Learning the value of search with gains below and above the bound
+    caption: 增益低于和高于界限时对搜寻价值的学习
     name: fig-lps-learning
 ---
 fig, axes = plt.subplots(1, 2, figsize=(11, 4), sharey=True)
@@ -726,7 +726,7 @@ plt.show()
 ---
 mystnb:
   figure:
-    caption: The two thresholds at the equilibrium, and the locus of employment and wages as demand shifts
+    caption: 均衡处的两个阈值，以及需求变动时就业与工资的轨迹
     name: fig-lps-thresholds
 ---
 fig, axes = plt.subplots(1, 2, figsize=(11, 4))
@@ -790,7 +790,7 @@ print(f"highest wage in a market that workers leave: {w[occurs & sheds].max():.3
 ---
 mystnb:
   figure:
-    caption: The invariant distribution of the workforce, and one market over sixty periods
+    caption: 劳动力量的不变分布，以及一个市场在六十期中的路径
     name: fig-lps-distribution
 ---
 fig, axes = plt.subplots(1, 2, figsize=(12, 4))
@@ -881,7 +881,7 @@ print(f"{'unemployment rate':>24}{100*eq['unemployment']/eq['workforce']:>9.2f}%
 ---
 mystnb:
   figure:
-    caption: Wages across identical workers, at the equilibrium
+    caption: 均衡处相同工人之间的工资
     name: fig-lps-wages
 ---
 weight = eq['ψ']*eq['n']                     # 按某市场雇用的工人数对其赋权
