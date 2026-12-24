@@ -98,7 +98,7 @@ translation:
 
 在两状态情形下，这就变成了在 $[0, 1]$ 上的均值保持展开比较，可以用检验二阶随机占优的积分 CDF 检验来验证。
 
-{doc}`information_market_equilibrium` 和 {doc}`pricing_information` 以本讲座的结果为基础。
+{doc}`information_transfer` 、 {doc}`information_market_equilibrium` 和 {doc}`pricing_information` 以本讲座的结果为基础。
 
 本讲座的进行方式如下。
 
@@ -123,7 +123,6 @@ mpl.rcParams['font.family'] = ['Source Han Serif SC']  # i18n
 ```
 
 ## 实验与随机变换
-
 
 ### 状态空间与实验
 
@@ -400,7 +399,6 @@ $$
 *概要（iii $\Rightarrow$ ii）：* 其逆命题，即对所有凹函数 $U$ 的不等式迫使 $Q$ 存在，在 {cite}`blackwell1953` 中得到证明。基尔斯特罗姆基于后验的表示使这一几何变得透明。
 
 ## 基尔斯特罗姆的贝叶斯解释
-
 
 ### 后验与标准实验
 
@@ -811,7 +809,6 @@ plot_simplex_posteriors(μ3, ν3, prior3)
 混淆 $Q_3$ 本身就证明了 $\mu_3 \geq \nu_3$，下一节将在这个例子中检验若干凹不确定性函数。
 
 ## 德格鲁特不确定性函数
-
 
 ### 凹不确定性函数与信息的价值
 
@@ -1415,6 +1412,8 @@ $$
 德格鲁特的贡献在于将比较从特定效用函数扩展到全部凹不确定性函数类。
 
 布莱克韦尔序蕴含了每个 f-散度的数据处理不等式，而 {doc}`likelihood_bayes` 中的似然比学习则是该框架的一个动态特例。
+
+{doc}`information_transfer` 表明，当信号由一个利益与决策者不同、且必须被激励才会如实报告的代理人观测到时，决策者可能更偏好一个信息量较少的实验。
 
 ## 练习
 

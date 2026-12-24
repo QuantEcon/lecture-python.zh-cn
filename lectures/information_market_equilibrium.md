@@ -103,6 +103,8 @@ Kihlstrom 和 Mirman 的回答依赖于统计学中的两个经典思想：
 
 本讲以 {doc}`blackwell_kihlstrom` 和 {doc}`likelihood_bayes` 中的思想为基础。
 
+{doc}`information_transfer` 研究了另一种不同的渠道，其中知情主体向一位已经承诺好将如何根据报告采取行动的规划者汇报信息。
+
 我们首先导入一些 Python 包。
 
 ```{code-cell} ipython3
@@ -113,7 +115,6 @@ from scipy.stats import norm
 ```
 
 ## 设定
-
 
 ### 偏好、禀赋与未知状态
 
@@ -194,7 +195,6 @@ $$
 
 (price_revelation_theorem)=
 ## 价格揭示
-
 
 ### Blackwell 充分性
 
