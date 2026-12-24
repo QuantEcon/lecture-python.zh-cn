@@ -68,6 +68,8 @@ translation:
 * 二战期间美国海军如何设计一个决策规则来对弹药批次进行质量控制，这个话题为{doc}`这个讲座 <wald_friedman>`做铺垫
 * 似然比过程的一个特殊性质
 
+这里出现的Kullback-Leibler散度衡量概率分布之间的距离，{doc}`information_projections` 利用这些距离来定义一个模型到另一个模型的投影，而这种构造被 {doc}`turbulence_inference` 和 {doc}`ramsey_projection` 应用于结构性经济模型。
+
 让我们先导入一些Python工具。
 
 ```{code-cell} ipython3
