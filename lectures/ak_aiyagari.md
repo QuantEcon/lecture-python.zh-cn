@@ -1169,7 +1169,7 @@ ss2 = find_ss(hh, firm, [D_seq[-1], G_seq[-1], δ_seq[-1]], Q)
 ---
 mystnb:
   figure:
-    caption: Price path iterations for an immediate tax cut
+    caption: 立即减税下的价格路径迭代
     name: ak_aiy_exp1_iterations
 ---
 paths = path_iteration(ss1, ss2, [D_seq, G_seq, δ_seq], hh, firm, Q, verbose=True)
@@ -1218,7 +1218,7 @@ c_mean0 = (c * μ_seq[t]).sum(axis=1)
 ---
 mystnb:
   figure:
-    caption: Change in mean consumption by age
+    caption: 各年龄平均消费的变化
     name: ak_aiy_cons_change
 ---
 for t in [1, 10, 20, 50, 149]:
@@ -1289,7 +1289,7 @@ for t in range(T):
 ---
 mystnb:
   figure:
-    caption: Transition after an immediate tax cut
+    caption: 立即减税后的转型
     name: ak_aiy_exp1_transition
 ---
 fig, axs = plt.subplots(3, 3, figsize=(14, 10))
@@ -1346,7 +1346,7 @@ for t in range(T):
 ---
 mystnb:
   figure:
-    caption: Consumption mean and variance over age and time
+    caption: 按年龄和时间的消费均值与方差
     name: ak_aiy_exp1_surfaces
 ---
 J_seq, T_range = np.meshgrid(np.arange(J), np.arange(T))
@@ -1403,7 +1403,7 @@ ss2 = find_ss(hh, firm, [D_seq[-1], G_seq[-1], δ_seq[-1]], Q)
 ---
 mystnb:
   figure:
-    caption: Price path iterations for a preannounced tax cut
+    caption: 预先宣布的减税下的价格路径迭代
     name: ak_aiy_exp2_iterations
 ---
 paths = path_iteration(ss1, ss2, [D_seq, G_seq, δ_seq], 
@@ -1443,7 +1443,7 @@ for t in range(T):
 ---
 mystnb:
   figure:
-    caption: Transition after a preannounced tax cut
+    caption: 预先宣布的减税后的转型
     name: ak_aiy_exp2_transition
 ---
 fig, axs = plt.subplots(3, 3, figsize=(14, 10))
@@ -1487,7 +1487,7 @@ plt.show()
 ---
 mystnb:
   figure:
-    caption: Capital stock around the tax cut
+    caption: 减税前后的资本存量
     name: ak_aiy_K_zoom
 ---
 # K
@@ -1542,7 +1542,7 @@ for t in range(T):
 ---
 mystnb:
   figure:
-    caption: Consumption surfaces for the preannounced tax cut
+    caption: 预先宣布的减税下的消费曲面
     name: ak_aiy_exp2_surfaces
 ---
 J_seq, T_range = np.meshgrid(np.arange(J), np.arange(T))
