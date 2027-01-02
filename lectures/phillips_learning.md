@@ -434,6 +434,40 @@ w(s)\, ds ,
 
 因此最小行动逃逸路径会穿过均值动态较弱而噪声较大的区域——而在我们的模型中，这恰恰是*归纳假设*所指的方向。
 
+```{note}
+{eq}`pl_action2` 的被积函数在 $w = 1$ 且 $\Sigma = \sigma \Omega \sigma^\top$ 非奇异时，是均值为 $\tfrac{d}{ds}\phi$ 的正态分布相对于均值为 $b(\phi)$ 的正态分布的 KL 散度，两者具有相同的协方差矩阵 $\Sigma$。
+
+矩阵 $\Sigma^{-1}$ 是这一正态模型族的费舍尔信息矩阵，正如 {doc}`exponential_families` 中所述。
+
+因此，该行动度量了沿一条路径的创新项与均值动态所预期的创新项之间，以 KL 散度衡量的差距有多大。
+
+逃逸问题 {eq}`pl_escapeproblem` 同时也选择了持续时间 $T$，因此它可以选择沿任一条信念曲线移动的快慢。
+
+记 $|v| = (v^\top \Sigma^{-1} v)^{1/2}$ 及 $\langle v, z \rangle = v^\top \Sigma^{-1} z$，并假设一条曲线 $\phi(\alpha)$ 以 $d\alpha / ds = \lambda$ 的速度被遍历。
+
+每单位 $\alpha$ 的代价为 $\frac{1}{2\lambda} |\lambda \phi' - b|^2$，其中 $\phi' = d\phi / d\alpha$，而速度 $\lambda = |b| / |\phi'|$ 使其最小化，由此得到
+
+$$
+\bar S(\phi) = \int \left( |\phi'| \, |b(\phi)| - \langle \phi', b(\phi) \rangle \right) d\alpha ,
+$$
+
+这正是 {cite:t}`HeymannVandenEijnden2008` 的**几何行动**（geometric action）。
+
+该被积函数在曲线以不同速度被遍历时保持不变，因此 $\bar S$ 是一种长度，而逃逸路径正是在此意义下连接 $\phi_f$ 与 $\partial D$ 的最短曲线。
+
+这种长度不同于 {doc}`exponential_families` 中的费舍尔-拉奥距离（Fisher–Rao distance）：
+
+* 沿均值动态方向，它为零，此时 $\phi'$ 指向 $b$ 的方向；
+* 它不对称：逆着均值动态方向移动，每单位 $\alpha$ 的代价为 $2 |\phi'| |b|$；并且
+* 其被积函数不是某个二次型的平方根，因此它不是黎曼长度。
+
+当 $b = 0$ 且 $T$ 固定时，{eq}`pl_action2` 的最小化路径就是黎曼度量 $\Sigma^{-1}$ 下的最短路径，并以恒定速度遍历。
+
+当噪声只影响 $\phi$ 的某些分量时——如 {doc}`phillips_escaping_nash` 中控制问题 {eq}`en_control` 的情形，其中矩矩阵 $R$ 遵循其自身的均值动态——逃逸路径就不能自由地重新安排速度，此时逃逸路径求解的是一个控制问题，而非最短路径问题。
+
+{ref}`en_tilts` 计算了静态模型中逃逸的 KL 代价。
+```
+
 我们的模型并不精确满足 {eq}`pl_action2` 背后的假设。
 
 它的创新项 $F$ 含有诸如 $X_{C,t} X_{C,t}^\top$ 和 $X_{C,t} U_t$ 这样的乘积项，因此它在冲击上是二次的，而非加性且高斯的。
