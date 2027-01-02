@@ -17,6 +17,7 @@ translation:
     The self-confirming equilibrium: 自我确认均衡
     Drifting beliefs and the Kalman filter: 漂移信念与卡尔曼滤波
     Mean dynamics and E-stability: 均值动态与 E-稳定性
+    Mean dynamics and E-stability::Least squares as a natural gradient: 最小二乘法作为自然梯度
     Learning cycles: 学习循环
     Escape dynamics and the direction of escape: 逃逸动态与逃逸方向
     Sims's nonconvergence: 西姆斯的不收敛现象
@@ -400,6 +401,41 @@ print("both negative ⇒ the SCE is E-stable")
 在*一般*先验 $V$ 下，{eq}`pp_ode` 中的 $P$ 分块**不会**解耦，局部稳定性反而由 $\bar P\, \partial\bar g/\partial\gamma$ 的特征值决定——其中 $\bar P$ 是该先验下的里卡蒂解。
 
 关于参数漂移的先验信念现在会影响自我确认均衡是否稳定。
+
+(ppr_natural_gradient)=
+### 最小二乘法作为自然梯度
+
+政府的回归 {eq}`pp_belief`，其误差方差为 $\sigma^2$，是在给定 $\Phi_n$ 条件下对 $U_n$ 的一族正态模型，以 $\gamma$ 为索引。
+
+对于固定的数据分布，期望对数似然关于 $\gamma$ 的梯度为 $\sigma^{-2}\, \mathbb{E}[\Phi (U - \Phi^\top \gamma)]$，而 {doc}`exponential_families` 中的费舍尔信息矩阵为 $\sigma^{-2}\, \mathbb{E}[\Phi \Phi^\top]$。
+
+在信念 $\gamma$ 所生成的数据下，这两者分别为 $\sigma^{-2} \bar g(\gamma)$ 和 $\sigma^{-2} M(\gamma)$。
+
+常增益递归最小二乘法，将其估计的矩矩阵 $R$ 替换为其均值 $M(\gamma)$，在 {eq}`pp_ode` 中设定 $P = \varepsilon M^{-1}$，因此它使信念沿着经费舍尔信息矩阵的逆矩阵预乘后的梯度移动，{cite:t}`Amari1998` 将此称为**自然梯度**。
+
+由于数据依赖于 $\gamma$，$\bar g$ 并非某个单一函数关于 $\gamma$ 的梯度；该论断在每个 $\gamma$ 处，对该 $\gamma$ 所生成的数据成立。
+
+{doc}`exponential_families` 中的不变性表说明了自然梯度为何重要。
+
+假设政府以其他单位衡量通货膨胀，或将其衡量为偏离某一常数的偏差。
+
+其回归量变为 $\Phi' = K^\top \Phi$（其中 $K$ 为可逆矩阵），其信念变为 $\gamma' = K^{-1} \gamma$。
+
+梯度变为 $K^\top \bar g$，费舍尔信息矩阵变为 $K^\top M K$。
+
+自然梯度 $(K^\top M K)^{-1} K^\top \bar g = K^{-1} M^{-1} \bar g$ 即为旧自然梯度在新坐标系下的表达。
+
+完整的递归式在不做近似的情况下也具有相同的性质，因为其矩估计变为 $R' = K^\top R K$，其更新式 $\dot R = \varepsilon [M(\gamma) - R]$ 也以相同方式变换。
+
+因此，最小二乘法在任何坐标系下都追踪相同的模型路径，其特征值 $-1$ 和 $-\tfrac12$ 并不依赖于政府衡量通货膨胀的方式。
+
+递归最小二乘法的先验 $V^* = \sigma^2 M(\bar\gamma)^{-1}$ 与费舍尔信息矩阵的逆成正比。
+
+下文的学习循环正是在先验偏离这一形式时出现的。
+
+**随机梯度**学习，$\gamma_{n+1} = \gamma_n + \varepsilon \Phi_n (U_n - \Phi_n^\top \gamma_n)$，在政府所使用的任何坐标系下都以单位矩阵预乘梯度。
+
+它并非自然梯度，其下自我确认均衡的稳定性取决于回归量的单位 {cite}`Giannitsarou2005,EvansHonkapohjaWilliams2010`；{ref}`ppr_ex7` 表明，将通货膨胀衡量为偏离某一常数的偏差可能使均衡变得不稳定。
 
 ## 学习循环
 
@@ -1377,6 +1413,110 @@ print(f"true ε/σ = {ε_true / σ_true:.4f}; ratio at the grid maximum = {ratio
 要区分二者，需要有关政府自称*有多不确定*的证据，例如其预测方差 $\sigma^2 (1 + \Phi_n^\top P_n \Phi_n)$，而不仅仅是它做了什么或预测了什么。
 
 数据确实能识别的东西，会随着样本的增大而持续被识别，因为滤波器的增益永远不会消失，因而会持续影响信念（见 {ref}`pbr_compliment`）。
+
+```{solution-end}
+```
+
+```{exercise-start}
+:label: ppr_ex7
+```
+
+**随机梯度**学习按以下方式更新信念
+
+$$
+\gamma_{n+1} = \gamma_n + \varepsilon \Phi_n \left(U_n - \Phi_n^\top \gamma_n\right),
+$$
+
+因此其均值动态为 $\dot\gamma = \varepsilon \bar g(\gamma)$。
+
+1. 证明在自我确认均衡处，随机梯度学习即为近似滤波 {eq}`pp_kalman`，其中 $P = \varepsilon I$，先验 $V = \varepsilon^2 \sigma^2 M(\bar\gamma)$ 与费舍尔信息矩阵成正比，而非与其逆矩阵成正比。
+1. 假设政府将通胀度量为相对于常数 $c$ 的偏差，因此其回归元为 $\Phi' = (1, \pi - c)$，其信念为 $\gamma' = (a + c b, b)$。证明 $\gamma = K \gamma'$，其中 $K = \begin{bmatrix} 1 & -c \\ 0 & 1 \end{bmatrix}$；证明在新坐标下随机梯度学习的均值动态为 $\dot\gamma' = \varepsilon K^\top \bar g(K \gamma')$；并证明在新坐标下递归最小二乘的均值动态描述的是与之前相同的信念路径。
+1. 对若干 $c$ 的取值，以及以百分之一为单位度量通胀、回归元为 $(1, \pi / 100)$ 的情形，计算 $K^\top (\partial \bar g / \partial \gamma) K$ 在自我确认均衡处的特征值。对哪些 $c$ 的取值，自我确认均衡在随机梯度学习下是不稳定的？
+1. 设 $c = 7.5$，以 $1/\varepsilon$ 个时期为时间单位，从自我确认均衡附近一点出发对随机梯度均值动态积分，并描述通胀 $x$ 的路径。
+
+```{exercise-end}
+```
+
+```{solution-start} ppr_ex7
+:class: dropdown
+```
+
+对于第一部分，在 {eq}`pp_kalman` 中令 $P = \varepsilon I$ 即得到随机梯度更新式，而当 $\sigma^{-2} V = \varepsilon^2 M(\bar\gamma)$ 时，$P = \varepsilon I$ 恰好精确求解了 $\bar\gamma$ 处的里卡蒂方程 {eq}`pp_riccati`。
+
+对于第二部分，当 $a = a' - c b'$ 且 $b = b'$ 时，$\Phi'^\top \gamma' = a' + (\pi - c) b'$ 等于 $\Phi^\top \gamma = a + \pi b$，这正是 $\gamma = K \gamma'$，进而 $\Phi' = K^\top \Phi$。
+
+因此 $\bar g'(\gamma') = \mathbb{E}[\Phi' (U - \Phi'^\top \gamma')] = K^\top \bar g(K \gamma')$。
+
+在随机梯度学习下，$\dot\gamma = K \dot\gamma' = \varepsilon K K^\top \bar g(\gamma)$，除非 $K K^\top = I$，否则这与 $\varepsilon \bar g(\gamma)$ 不同。
+
+在递归最小二乘下，$M' = K^\top M K$，因此 $\dot\gamma' = \varepsilon (K^\top M K)^{-1} K^\top \bar g = \varepsilon K^{-1} M^{-1} \bar g$，从而 $\dot\gamma = \varepsilon M^{-1} \bar g$ 与之前相同。
+
+对于第三部分，函数 `coordinates` 给出了回归元为 $(1, (\pi - c)/s)$ 时的 $K$。
+
+```{code-cell} ipython3
+def coordinates(c=0.0, scale=1.0):
+    "K with γ = K γ' when the regressors are (1, (π - c) / scale)."
+    return np.array([[1.0, -c / scale], [0.0, 1 / scale]])
+
+
+J_sce = jacobian(model, γ_sce)
+print(f"{'regressors':16s} {'stochastic gradient':>24s} {'least squares':>16s}")
+for name, K in (("(1, π)", coordinates()), ("(1, π / 100)", coordinates(scale=100.0)),
+                ("(1, π - 5)", coordinates(c=5.0)), ("(1, π - 7.5)", coordinates(c=7.5)),
+                ("(1, π - 10)", coordinates(c=10.0))):
+    sg = np.sort(np.linalg.eigvals(K.T @ J_sce @ K).real)
+    rls = np.sort(np.linalg.eigvals(np.linalg.solve(K.T @ M_sce @ K, K.T @ J_sce @ K)).real)
+    print(f"{name:16s} {np.array2string(sg, precision=5):>24s} "
+          f"{np.array2string(rls, precision=3):>16s}")
+```
+
+最小二乘的特征值在每种情形下都是 $-1$ 与 $-\tfrac12$。
+
+随机梯度的特征值会随单位的变化而变化：以百分之一为单位度量通胀时，其中一个特征值约为 $-10^{-5}$，因此信念在这一方向上回归均衡的速度非常缓慢。
+
+由于对平移变换而言 $\det K = 1$，$K^\top (\partial \bar g / \partial \gamma) K$ 的行列式等于 $\det(\partial \bar g / \partial \gamma) = \sigma_2^2 / 2 > 0$，因此均衡当且仅当迹为正时才不稳定。
+
+利用 {eq}`pp_jacobian`，迹为 $-\tfrac12 c^2 + \tfrac32 u c - u^2 - \sigma_2^2 - \tfrac12$，当 $c$ 介于 $\left(3u \pm \sqrt{u^2 - 4 - 8 \sigma_2^2}\right)/2$ 之间时该迹为正。
+
+```{code-cell} ipython3
+u, σ2 = model.u, model.σ2
+root = np.sqrt(u**2 - 4 - 8 * σ2**2)
+print(f"unstable for c between {(3 * u - root) / 2:.3f} and {(3 * u + root) / 2:.3f}")
+```
+
+当 $u = 5$ 时，若通胀是相对于约 $5.25$ 到 $9.75$ 之间的任意常数来度量的，随机梯度学习都是不稳定的。
+
+对于第四部分，我们在中心化坐标下对均值动态积分，再将信念映射回去。
+
+```{code-cell} ipython3
+K = coordinates(c=7.5)
+sg_ode = lambda t, z: K.T @ model.g_bar(K @ z)
+z_start = np.linalg.solve(K, γ_sce + np.array([0.0, 0.01]))
+sol = solve_ivp(sg_ode, [0, 1000], z_start, max_step=0.5, rtol=1e-8, atol=1e-10)
+γ_path = K @ sol.y
+x_path = -γ_path[0] * γ_path[1] / (1 + γ_path[1]**2)
+
+fig, axes = plt.subplots(1, 2, figsize=(12, 4))
+axes[0].plot(sol.t, x_path)
+axes[0].axhline(model.u, color='k', ls='--', lw=1, label='Nash')
+axes[0].set_xlabel(r'time, in units of $1/\varepsilon$ periods')
+axes[0].set_ylabel('inflation $x$')
+axes[0].legend()
+axes[1].plot(γ_path[1], x_path)
+axes[1].set_xlabel('slope $b$')
+axes[1].set_ylabel('inflation $x$')
+plt.tight_layout()
+plt.show()
+
+late = sol.t > 500
+print(f"after t = 500, x ranges from {x_path[late].min():.2f} to {x_path[late].max():.2f}")
+```
+
+信念立即离开自我确认均衡，并稳定在一个循环上。
+
+通胀跳升至约 $7.7$，高于纳什速率，随后骤降至约 $0.6$，接近拉姆齐结果，然后再缓慢向上漂移，大约每隔 $220$ 个时间单位循环一次。
+
+同一个经济体，若由运行最小二乘法的政府来观测，则拥有一个稳定的自我确认均衡；唯一改变的，是随机梯度政府度量通胀所用的单位。
 
 ```{solution-end}
 ```
