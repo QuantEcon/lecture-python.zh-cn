@@ -707,7 +707,9 @@ $$
 
 - {doc}`imp_sample` 使用了 $\chi^2$ 散度 $\chi^2(f\|q) = \int (f - q)^2 / q \, dx = \int f^2/q \, dx - 1$，该值等于重要性权重 $f/q$ 在 $q$ 下的方差。
 
-- {doc}`merging_of_opinions` 使用了Bhattacharyya 系数（在该讲座中称为海林格亲和度）来判断两个贝叶斯主体的观点何时会融合。
+- {doc}`merging_of_opinions` 使用了 Bhattacharyya 系数（在该讲座中称为海林格亲和度）来判断两个贝叶斯主体的观点何时会融合。
+
+- {doc}`exponential_families` 和 {doc}`information_projections` 研究了 KL 散度的几何性质：指数族、最大熵以及分布在分布族上的投影，并将其应用于估计、稳健控制、矩阵平衡和切尔诺夫信息。
 
 ## 练习
 
