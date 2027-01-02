@@ -1440,6 +1440,12 @@ Eu2 = np.array([r['unemployment'] for r in res2])
 论文把 $\lambda$ 放在纵轴上。
 
 ```{code-cell} ipython3
+---
+mystnb:
+  figure:
+    caption: 论文的两状态经济体中的劳动力需求和失业
+    name: fig-lps-two-state
+---
 fig, axes = plt.subplots(1, 2, figsize=(10, 4.2))
 axes[0].plot(Ey2, grid2, lw=2)
 axes[0].set_xlabel('workforce demand per market')
@@ -1715,6 +1721,12 @@ print(f"at U = 10 the largest gap on a grid of λ is {max(gaps_10):.4f}")
 这些流入量中的每一个都有两个解，每个解各自服务于自己的人口；在 $U = 10$ 时则没有解。
 
 ```{code-cell} ipython3
+---
+mystnb:
+  figure:
+    caption: 无方向搜寻下，每个流入量所对应的解所服务的人口
+    name: fig-lps-undirected
+---
 Us = np.array(list(locus))
 scale = 200/N_fine                       # 换算回本讲座的单位
 fig, ax = plt.subplots(figsize=(7, 4))
@@ -1822,6 +1834,12 @@ for Δ in (-0.04, -0.02, -0.01, 0.01, 0.02, 0.04):
 无意外情形的结果再现了均衡本身，这是应该的。
 
 ```{code-cell} ipython3
+---
+mystnb:
+  figure:
+    caption: 一次未预期到的需求变动使失业和工资朝相反方向运动
+    name: fig-lps-phillips
+---
 u_pts, w_pts = np.array(sorted(points)).T
 fig, ax = plt.subplots(figsize=(6.5, 4))
 ax.plot(u_pts, w_pts, 'o-', lw=2)

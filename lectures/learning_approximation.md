@@ -1031,6 +1031,12 @@ table.round(4)
 规则本身展现了这两种失败模式。
 
 ```{code-cell} ipython3
+---
+mystnb:
+  figure:
+    caption: "三种带宽下的核规则"
+    name: fig-la-bandwidth
+---
 fig, ax = plt.subplots(figsize=(7, 4.2))
 for h, colour in [(0.003, 'C0'), (0.03, 'C1'), (0.20, 'C2')]:
     ax.plot(G, kernel_smoother(T=T_short, h=h)[0], '-', lw=1, color=colour, label=f"$h = {h}$")
@@ -1170,6 +1176,12 @@ for name, (Φ, path) in paths.items():
 ```
 
 ```{code-cell} ipython3
+---
+mystnb:
+  figure:
+    caption: "在线信念与近似均衡之间的距离"
+    name: fig-la-rate
+---
 T_online = len(θ_path)
 ts = np.unique(np.logspace(2, np.log10(T_online - 1), 60).astype(int))
 late = ts >= 10_000

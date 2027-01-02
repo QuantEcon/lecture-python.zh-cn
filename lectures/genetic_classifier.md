@@ -1399,6 +1399,12 @@ for b, P in paths.items():
 下图展示了全部四十条路径。
 
 ```{code-cell} ipython3
+---
+mystnb:
+  figure:
+    caption: "布雷市场中的遗传算法预测者"
+    name: fig-gc-bray-ga
+---
 fig, axes = plt.subplots(1, 2, figsize=(10, 4), sharey=True)
 for ax, (b, P) in zip(axes, paths.items()):
     ax.plot(P.T, lw=1, alpha=0.6)
